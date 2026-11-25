@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>IOT AI 반려봇 조립 따라하기 (KT AI 코디니)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --primary-light: #EFF6FF;
+      --primary-border: #BFDBFE;
+      --kt-red: #ED1C24;
+      --accent-green: #10B981;
+      --accent-green-light: #ECFDF5;
+      --accent-green-border: #A7F3D0;
+      --accent-amber: #F59E0B;
+      --accent-amber-light: #FFFBEB;
+      --accent-amber-border: #FDE68A;
+      --accent-red: #EF4444;
+      --accent-red-light: #FEF2F2;
+      --accent-red-border: #FECACA;
+      --bg: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-sub: #475569;
+      --border-color: #E2E8F0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* Top App Header */
+    header.app-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 4px rgba(239, 68, 68, 0.25);
+    }
+
+    .app-title-text {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .app-title-sub {
+      color: #2563EB;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn {
+      background: #F1F5F9;
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: #E2E8F0;
+      color: var(--text-main);
+    }
+
+    .action-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .action-btn.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Tabs Bar */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      padding: 0 12px 6px;
+      gap: 6px;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background: #F1F5F9;
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: #1E293B;
+      color: #FFFFFF;
+      border-color: #1E293B;
+      box-shadow: 0 2px 4px rgba(30, 41, 59, 0.2);
+    }
+
+    .tab-btn.prep.active {
+      background: #059669;
+      border-color: #059669;
+      color: #fff;
+    }
+
+    .tab-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .tab-btn:not(.active) .tab-badge {
+      background: #E2E8F0;
+      color: #64748B;
+    }
+
+    /* Overall Progress Bar */
+    .progress-strip {
+      background: #F1F5F9;
+      padding: 4px 16px 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid #F1F5F9;
+    }
+
+    .progress-bar-container {
+      flex: 1;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563EB 0%, #10B981 100%);
+      width: 0%;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .progress-pct {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Main Container (Flex 1, Fits screen) */
+    main.app-main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* VIEW 1: STEP VIEW (Chromebook 2-column, fits 100vh) */
+    .step-view {
+      flex: 1;
+      display: flex;
+      height: 100%;
+      padding: 12px 16px;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    /* Left: Image Card */
+    .step-image-col {
+      flex: 1.15;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-image-header {
+      padding: 8px 14px;
+      background: #FAF5FF;
+      border-bottom: 1px solid #F3E8FF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .step-image-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #7E22CE;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-image-zoom-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9333EA;
+      background: #F3E8FF;
+      padding: 2px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .step-image-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      padding: 8px;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .step-img-elem {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .step-image-body:hover .step-img-elem {
+      transform: scale(1.01);
+    }
+
+    .step-num-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    /* Right: Instruction Card */
+    .step-info-col {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      overflow-y: auto;
+      padding: 16px 20px;
+      gap: 14px;
+    }
+
+    .step-info-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-pill {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .step-status-pill.done {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+    .step-status-pill.pending {
+      background: #FFFBEB;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    .step-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      border-bottom: 2px solid #F1F5F9;
+      padding-bottom: 10px;
+    }
+
+    .step-large-num {
+      font-size: 32px;
+      font-weight: 900;
+      color: #2563EB;
+      line-height: 1;
+    }
+
+    .step-heading-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    /* Red / Highlight Caution Box */
+    .caution-box {
+      background: #FEF2F2;
+      border: 1.5px solid #FECACA;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { border-color: #FECACA; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+      50% { border-color: #F87171; box-shadow: 0 0 8px 0 rgba(239, 68, 68, 0.2); }
+    }
+
+    .caution-icon {
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .caution-content {
+      flex: 1;
+    }
+
+    .caution-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #B91C1C;
+      margin-bottom: 2px;
+    }
+
+    .caution-desc {
+      font-size: 14px;
+      font-weight: 700;
+      color: #DC2626;
+      line-height: 1.4;
+    }
+
+    /* Instruction List */
+    .instructions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .inst-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .inst-item:hover {
+      background: #FFFFFF;
+      border-color: #CBD5E1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .inst-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #2563EB;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25);
+    }
+
+    .inst-text {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #1E293B;
+      padding-top: 2px;
+      word-break: keep-all;
+    }
+
+    /* Quick Tips Box */
+    .tips-box {
+      background: #F0FDF4;
+      border: 1px dashed #86EFAC;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #15803D;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* VIEW 2: PREPARATION (PARTS CHECKLIST) */
+    .prep-view {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 16px 20px;
+      z-index: 10;
+    }
+    .prep-view.active {
+      display: flex;
+    }
+
+    .prep-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .prep-banner {
+      background: linear-gradient(135deg, #065F46 0%, #047857 100%);
+      color: #fff;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+      flex-wrap: wrap;
+    }
+
+    .prep-banner-title h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .prep-banner-title p {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .prep-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .prep-content-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .prep-image-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prep-image-card-header {
+      padding: 10px 16px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .prep-image-wrap {
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111827;
+      cursor: zoom-in;
+    }
+
+    .prep-image-wrap img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .prep-checklist-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      max-height: 600px;
+    }
+
+    .prep-checklist-header {
+      padding: 12px 16px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prep-stat-badge {
+      font-size: 13px;
+      font-weight: 800;
+      color: #059669;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .checklist-items-scroll {
+      overflow-y: auto;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .check-item:hover {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+    }
+
+    .check-item.checked {
+      background: #ECFDF5;
+      border-color: #6EE7B7;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #10B981;
+      cursor: pointer;
+    }
+
+    .check-item-label {
+      flex: 1;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1E293B;
+    }
+    .check-item.checked .check-item-label {
+      color: #065F46;
+      text-decoration: line-through;
+    }
+
+    .check-item-count {
+      font-size: 12px;
+      font-weight: 800;
+      color: #2563EB;
+      background: #EFF6FF;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .check-item.checked .check-item-count {
+      color: #059669;
+      background: #D1FAE5;
+    }
+
+    /* VIEW 3: COMPLETION VIEW (FINAL CELEBRATION & CODING GUIDE) */
+    .finish-view {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 20px;
+      z-index: 10;
+    }
+    .finish-view.active {
+      display: flex;
+    }
+
+    .finish-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-celebrate {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 50%, #4F46E5 100%);
+      color: #fff;
+      padding: 24px 28px;
+      border-radius: var(--radius-xl);
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-celebrate h1 {
+      font-size: 26px;
+      font-weight: 900;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .hero-celebrate p {
+      font-size: 15px;
+      opacity: 0.95;
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .guide-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .guide-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid #F1F5F9;
+      padding-bottom: 12px;
+    }
+
+    .guide-card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #EFF6FF;
+      color: #2563EB;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+
+    .guide-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .motor-guide-img {
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #334155;
+      background: #F8FAFC;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .guide-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #2563EB;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .codiny-link-btn {
+      background: linear-gradient(135deg, #ED1C24 0%, #DC2626 100%);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 6px -1px rgba(237, 28, 36, 0.3);
+      transition: all 0.2s ease;
+      margin-top: auto;
+    }
+    .codiny-link-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 12px -2px rgba(237, 28, 36, 0.4);
+    }
+
+    /* Fixed Bottom Navigation Control Bar */
+    footer.app-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-color);
+      padding: 10px 20px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 30;
+      box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .footer-left, .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 800;
+      border: 1.5px solid var(--border-color);
+      background: #FFFFFF;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: #F1F5F9;
+      color: #0F172A;
+      border-color: #CBD5E1;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25);
+    }
+    .nav-btn.primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .check-step-btn {
+      height: 44px;
+      padding: 0 22px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 800;
+      border: 2px solid #E2E8F0;
+      background: #F8FAFC;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .check-step-btn:hover {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+    }
+
+    .check-step-btn.completed {
+      background: #10B981;
+      border-color: #10B981;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.35);
+    }
+
+    .check-step-btn.completed:hover {
+      background: #059669;
+      border-color: #059669;
+    }
+
+    .step-counter-pill {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      background: #F1F5F9;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .step-counter-pill span {
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    /* Modal: All Steps Grid Drawer */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-xl);
+      max-width: 900px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+      overflow: hidden;
+      animation: modalSlideUp 0.25s ease-out;
+    }
+
+    @keyframes modalSlideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F8FAFC;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .modal-close-btn {
+      background: #E2E8F0;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 800;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close-btn:hover {
+      background: #CBD5E1;
+      color: #0F172A;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-step-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .grid-step-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .grid-step-card.active {
+      border-color: var(--primary);
+      background: #EFF6FF;
+    }
+
+    .grid-step-card.done {
+      border-color: #10B981;
+    }
+    .grid-step-card.done::after {
+      content: '✓';
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 18px;
+      height: 18px;
+      background: #10B981;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .grid-thumb {
+      width: 100%;
+      height: 80px;
+      object-fit: contain;
+      background: #F8FAFC;
+      border-radius: 6px;
+    }
+
+    .grid-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1E293B;
+    }
+
+    /* Image Lightbox Modal */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+      padding: 20px;
+    }
+    .lightbox-overlay.active {
+      display: flex;
+    }
+
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 92vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    /* RESPONSIVE: Mobile screens (height auto scroll or mobile stacked) */
+    @media (max-width: 860px) {
+      body {
+        height: 100%;
+        overflow-y: auto;
+      }
+      main.app-main {
+        overflow-y: visible;
+      }
+      .step-view {
+        flex-direction: column;
+        height: auto;
+        padding: 12px;
+        gap: 12px;
+      }
+      .step-image-col {
+        height: 320px;
+        flex: none;
+      }
+      .step-info-col {
+        height: auto;
+        flex: none;
+        overflow-y: visible;
+        padding: 14px;
+      }
+      .prep-content-grid, .guide-grid {
+        grid-template-columns: 1fr;
+      }
+      .app-title-text {
+        font-size: 15px;
+      }
+      footer.app-footer {
+        position: sticky;
+        bottom: 0;
+        padding: 8px 12px;
+      }
+      .nav-btn {
+        padding: 0 14px;
+        font-size: 13px;
+      }
+      .check-step-btn {
+        padding: 0 14px;
+        font-size: 13px;
+      }
+      .step-counter-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 1. TOP HEADER -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-title">
+        <span class="brand-badge">KT AI 코디니</span>
+        <h1 class="app-title-text">
+          <span>IOT AI 반려봇 조립 따라하기</span>
+        </h1>
+      </div>
+      <div class="header-actions">
+        <button class="action-btn" id="btn-toggle-list" title="전체 39단계 목록 보기">
+          <span>📋</span>
+          <span>전체 목록</span>
+        </button>
+        <button class="action-btn" id="btn-reset" title="조립 진행 상태 초기화">
+          <span>🔄</span>
+          <span>초기화</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- TABS BAR -->
+    <nav class="tabs-bar" id="tabs-bar">
+      <button class="tab-btn prep active" data-tab="prep">
+        <span>📦</span>
+        <span>준비물 확인</span>
+      </button>
+      <button class="tab-btn" data-tab="body" data-start="1">
+        <span>1~16</span>
+        <span>몸통</span>
+        <span class="tab-badge" id="badge-body">0/16</span>
+      </button>
+      <button class="tab-btn" data-tab="head" data-start="17">
+        <span>17~24</span>
+        <span>머리</span>
+        <span class="tab-badge" id="badge-head">0/8</span>
+      </button>
+      <button class="tab-btn" data-tab="connect_legs" data-start="25">
+        <span>25~28</span>
+        <span>연결·다리</span>
+        <span class="tab-badge" id="badge-connect_legs">0/4</span>
+      </button>
+      <button class="tab-btn" data-tab="attach_paws" data-start="29">
+        <span>29~36</span>
+        <span>다리 결합·뒷발</span>
+        <span class="tab-badge" id="badge-attach_paws">0/8</span>
+      </button>
+      <button class="tab-btn" data-tab="tail_finish" data-start="37">
+        <span>37~39</span>
+        <span>꼬리·완성</span>
+        <span class="tab-badge" id="badge-tail_finish">0/3</span>
+      </button>
+      <button class="tab-btn" data-tab="finish">
+        <span>🎉</span>
+        <span>완성 안내</span>
+      </button>
+    </nav>
+
+    <!-- OVERALL PROGRESS STRIP -->
+    <div class="progress-strip">
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progress-bar-fill"></div>
+      </div>
+      <div class="progress-label">
+        <span id="progress-text">0 / 39단계 완료</span>
+        (<span class="progress-pct" id="progress-pct">0%</span>)
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. MAIN APP CONTENT -->
+  <main class="app-main">
+
+    <!-- VIEW A: STEP ASSEMBLY VIEW (1 ~ 39) -->
+    <div class="step-view" id="step-view">
+      <!-- Left: Step Drawing Card -->
+      <div class="step-image-col">
+        <div class="step-image-header">
+          <div class="step-image-title">
+            <span>🔍</span>
+            <span id="step-img-title">조립 상세 도면</span>
+          </div>
+          <div class="step-image-zoom-hint" id="zoom-hint-btn">🔍 확대해서 크게 보기</div>
+        </div>
+        <div class="step-image-body" id="step-image-body">
+          <span class="step-num-overlay" id="step-overlay-badge">Step 01</span>
+          <img src="images/step01.png" alt="조립 도면" class="step-img-elem" id="step-img">
+        </div>
+      </div>
+
+      <!-- Right: Step Instructions Card -->
+      <div class="step-info-col">
+        <div class="step-info-top">
+          <div class="section-pill" id="step-section-pill">
+            <span>🏷️</span>
+            <span id="step-section-name">몸통 만들기</span>
+          </div>
+          <div class="step-status-pill pending" id="step-status-pill">
+            <span id="status-icon">⏳</span>
+            <span id="status-text">진행 중</span>
+          </div>
+        </div>
+
+        <div class="step-heading">
+          <div class="step-large-num" id="step-large-num">01</div>
+          <div class="step-heading-text" id="step-heading-text">몸통 조립 1단계</div>
+        </div>
+
+        <!-- Highlight Caution / Precautions (Red Box) -->
+        <div class="caution-box" id="step-caution-box" style="display: none;">
+          <div class="caution-icon">⚠️</div>
+          <div class="caution-content">
+            <div class="caution-title">주의 및 필수 확인사항</div>
+            <div class="caution-desc" id="step-caution-text"></div>
+          </div>
+        </div>
+
+        <!-- Detail Instructions ①, ②... -->
+        <div class="instructions-list" id="step-inst-list">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Educational tip -->
+        <div class="tips-box">
+          <span>💡</span>
+          <span>부품의 홀(구멍) 위치와 리벳 연결 방향을 그림과 정확하게 맞추어 결합하세요!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW B: PREPARATION CHECKLIST VIEW -->
+    <div class="prep-view" id="prep-view">
+      <div class="prep-container">
+        <div class="prep-banner">
+          <div class="prep-banner-title">
+            <h2>📦 AI 키트 구성 부품 알아보기 & 준비물 체크</h2>
+            <p>조립을 시작하기 전, 부품 상자에서 부품을 꺼내 수량과 종류를 하나씩 체크해보세요!</p>
+          </div>
+          <div class="prep-banner-actions">
+            <button class="action-btn" id="btn-check-all-prep">전체 선택</button>
+            <button class="action-btn primary" id="btn-start-assembly">조립 1단계 시작하기 ▶</button>
+          </div>
+        </div>
+
+        <div class="prep-content-grid">
+          <!-- Overview Image -->
+          <div class="prep-image-card">
+            <div class="prep-image-card-header">
+              <span>🖼️ 부품 배치 전체 사진 (클릭 시 확대)</span>
+              <span class="prep-stat-badge">부품표 1장</span>
+            </div>
+            <div class="prep-image-wrap" id="prep-img-wrap">
+              <img src="images/parts_overview.png" alt="AI키트 구성 알아보기 전체 부품표">
+            </div>
+          </div>
+
+          <!-- Checklist -->
+          <div class="prep-checklist-card">
+            <div class="prep-checklist-header">
+              <span style="font-weight: 800; font-size: 15px;">✅ 부품 수량 체크리스트 (총 25종)</span>
+              <span class="prep-stat-badge" id="prep-checked-count">0 / 25 준비 완료</span>
+            </div>
+            <div class="checklist-items-scroll" id="prep-checklist-items">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW C: FINAL COMPLETION VIEW -->
+    <div class="finish-view" id="finish-view">
+      <div class="finish-container">
+        <div class="hero-celebrate">
+          <h1>🎉 축하합니다! 나만의 AI 반려봇 완성!</h1>
+          <p>모든 조립 과정을 훌륭하게 완수했습니다! 이제 모터를 AI보드에 올바르게 연결하고, KT AI 코디니로 신나는 코딩을 시작해볼까요?</p>
+        </div>
+
+        <div class="guide-grid">
+          <!-- 1. Motor connection guide -->
+          <div class="guide-card">
+            <div class="guide-card-header">
+              <div class="guide-card-icon">⚡</div>
+              <div class="guide-card-title">AI보드 모터 및 케이블 연결 안내</div>
+            </div>
+            <img src="images/motor_connection.png" alt="DC 모터 연결 안내" class="motor-guide-img" id="motor-guide-img" style="cursor: zoom-in;">
+            <div class="guide-step-list">
+              <div class="guide-step-item">
+                <span class="guide-num">1</span>
+                <span><strong>왼쪽 바퀴 DC 모터</strong>의 케이블을 AI보드 좌측 <strong>L MOTOR</strong> 단자에 꽂습니다.</span>
+              </div>
+              <div class="guide-step-item">
+                <span class="guide-num">2</span>
+                <span><strong>오른쪽 바퀴 DC 모터</strong>의 케이블을 AI보드 우측 <strong>R MOTOR</strong> 단자에 꽂습니다.</span>
+              </div>
+              <div class="guide-step-item">
+                <span class="guide-num">3</span>
+                <span>머리 상단 <strong>IR 센서</strong>의 3P 케이블을 AI보드 INPUT 단자에 단단히 연결합니다.</span>
+              </div>
+              <div class="guide-step-item">
+                <span class="guide-num">4</span>
+                <span>선이 바퀴나 기어 회전에 걸리지 않도록 프레임 안쪽으로 깔끔하게 정리해주세요.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. KT AI Codiny Guide -->
+          <div class="guide-card">
+            <div class="guide-card-header">
+              <div class="guide-card-icon">💻</div>
+              <div class="guide-card-title">KT AI 코디니 접속 및 코딩 실습</div>
+            </div>
+            <div class="guide-step-list">
+              <div class="guide-step-item">
+                <span class="guide-num">1</span>
+                <span>크롬북 또는 PC에서 <strong>크롬(Chrome) 브라우저</strong>를 실행합니다.</span>
+              </div>
+              <div class="guide-step-item">
+                <span class="guide-num">2</span>
+                <span>AI보드 전원을 켜고 제공된 <strong>USB 케이블</strong>로 컴퓨터와 연결합니다.</span>
+              </div>
+              <div class="guide-step-item">
+                <span class="guide-num">3</span>
+                <span>하드웨어 드라이버 설치 후 <strong>KT AI 코디니</strong> 사이트에 접속하여 로그인합니다.</span>
+              </div>
+              <div class="guide-step-item">
+                <span class="guide-num">4</span>
+                <span><strong>블록 코딩</strong>을 활용해 나만의 강아지 로봇을 앞으로 걷게 하고, 센서로 장애물을 피해보세요!</span>
+              </div>
+            </div>
+            <a href="https://codiny.kt.co.kr" target="_blank" rel="noopener noreferrer" class="codiny-link-btn">
+              <span>🚀 KT AI 코디니 사이트 바로가기</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 3. FIXED BOTTOM NAVIGATION BAR -->
+  <footer class="app-footer">
+    <div class="footer-left">
+      <button class="nav-btn" id="btn-prev" title="이전 단계 (단축키: ←)">
+        <span>◀</span>
+        <span>이전 단계</span>
+      </button>
+      <div class="step-counter-pill">
+        <span id="footer-step-num">Step 01</span>
+        <span>/ 39</span>
+      </div>
+    </div>
+
+    <div class="footer-center">
+      <button class="check-step-btn" id="btn-check-step" title="이 단계 완료 체크 (단축키: 스페이스바)">
+        <span id="btn-check-icon">⬜</span>
+        <span id="btn-check-label">이 단계 완료</span>
+      </button>
+    </div>
+
+    <div class="footer-right">
+      <button class="nav-btn primary" id="btn-next" title="다음 단계 (단축키: →)">
+        <span>다음 단계</span>
+        <span>▶</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- 4. ALL STEPS MODAL (39 STEPS GRID) -->
+  <div class="modal-overlay" id="list-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">📋 전체 39단계 조립 목록 바로가기</div>
+        <button class="modal-close-btn" id="btn-close-modal">✕</button>
+      </div>
+      <div class="modal-body" id="modal-steps-grid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. IMAGE LIGHTBOX MODAL -->
+  <div class="lightbox-overlay" id="lightbox">
+    <img src="" alt="도면 확대" class="lightbox-img" id="lightbox-img">
+  </div>
+
+  <script>
+    /* =========================================================
+       DATA DEFINITION
+       ========================================================= */
+    const partsList = [
+      { name: "리벳", count: "36개", category: "고정" },
+      { name: "27프레임", count: "3개", category: "프레임" },
+      { name: "17프레임", count: "2개", category: "프레임" },
+      { name: "15프레임", count: "4개", category: "프레임" },
+      { name: "눈 (Eye)", count: "2개", category: "액세서리" },
+      { name: "짧은 축", count: "6개", category: "축" },
+      { name: "부시 (Bush)", count: "4개", category: "고정" },
+      { name: "19프레임", count: "2개", category: "프레임" },
+      { name: "29프레임", count: "3개", category: "프레임" },
+      { name: "35프레임", count: "4개", category: "프레임" },
+      { name: "작은 기어", count: "2개", category: "기어" },
+      { name: "큰 기어", count: "2개", category: "기어" },
+      { name: "2단블럭", count: "9개", category: "블록" },
+      { name: "3단블럭", count: "10개", category: "블록" },
+      { name: "90도 프레임", count: "2개", category: "프레임" },
+      { name: "1열 브라켓", count: "4개", category: "브라켓" },
+      { name: "모터 (DC)", count: "2개", category: "모터" },
+      { name: "AI보드 (KT)", count: "1개", category: "메인보드" },
+      { name: "3P 케이블", count: "2개", category: "케이블" },
+      { name: "IR센서, LED센서", count: "각 1개", category: "센서" },
+      { name: "315프레임", count: "2개", category: "프레임" },
+      { name: "25프레임", count: "4개", category: "프레임" },
+      { name: "59프레임", count: "2개", category: "프레임" },
+      { name: "39프레임", count: "4개", category: "프레임" },
+      { name: "37프레임", count: "4개", category: "프레임" }
+    ];
+
+    const stepsData = [
+      {
+        step: 1, tab: "body", section: "몸통 만들기", image: "images/step01.png",
+        substeps: [
+          "315프레임의 왼쪽 두 번째 칸에 3단 블록을 끼워 넣기",
+          "3단 블록의 중앙에서 세 번째 칸에 모터를 연결"
+        ],
+        caution: null
+      },
+      {
+        step: 2, tab: "body", section: "몸통 만들기", image: "images/step02.png",
+        substeps: [
+          "큰 기어의 중앙에 축을 하나 꽂고, 뒤집어서 비어 있는 공간에 축을 하나 더 꽂기"
+        ],
+        caution: "⚠️ 몸통 양쪽에 꽂을 수 있도록 2개 만들기"
+      },
+      {
+        step: 3, tab: "body", section: "몸통 만들기", image: "images/step03.png",
+        substeps: [
+          "큰 기어를 모터 중앙에서 두 번째 칸의 바깥쪽에 꽂기",
+          "부시로 고정"
+        ],
+        caution: null
+      },
+      {
+        step: 4, tab: "body", section: "몸통 만들기", image: "images/step04.png",
+        substeps: [
+          "315프레임의 오른쪽 상단에 리벳을 두 개 끼우고, 그 위에 2단 블록을 꽂기",
+          "315 프레임 아래쪽 3칸에 3단 블록을 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 5, tab: "body", section: "몸통 만들기", image: "images/step05.png",
+        substeps: [
+          "25프레임을 축과 315프레임 하단에 있는 3단 블록에 연결"
+        ],
+        caution: null
+      },
+      {
+        step: 6, tab: "body", section: "몸통 만들기", image: "images/step06.png",
+        substeps: [
+          "315프레임의 오른쪽 두 번째 칸에 3단 블록을 꽂기",
+          "3단 블록 중앙에서 세 번째 칸에 모터 연결"
+        ],
+        caution: "💡 5번 단계까지 만든 모양의 반대 모양으로 조립해요!"
+      },
+      {
+        step: 7, tab: "body", section: "몸통 만들기", image: "images/step07.png",
+        substeps: [
+          "큰 기어를 모터의 중앙에서 두 번째 칸 바깥쪽에 끼우기",
+          "부시로 고정"
+        ],
+        caution: null
+      },
+      {
+        step: 8, tab: "body", section: "몸통 만들기", image: "images/step08.png",
+        substeps: [
+          "315프레임의 왼쪽에 리벳 두 개를 꽂고, 그 위에 2단 블록을 꽂기",
+          "315 프레임의 하단 3칸에 3단 블록을 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 9, tab: "body", section: "몸통 만들기", image: "images/step09.png",
+        substeps: [
+          "25프레임을 축과 315프레임 하단에 있는 3단 블록에 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 10, tab: "body", section: "몸통 만들기", image: "images/step10.png",
+        substeps: [
+          "두 개의 모터를 마주보게 배치하고, 37프레임을 사용하여 모터를 꽂기",
+          "17프레임을 상단과 하단에 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 11, tab: "body", section: "몸통 만들기", image: "images/step11.png",
+        substeps: [
+          "10번 단계까지 제작한 키트를 뒤집고 27프레임의 첫 번째 칸을 블록에 꽂기",
+          "37프레임을 27프레임 바로 아래에 있는 모터에 연결하기"
+        ],
+        caution: "🔄 반대로 뒤집기 (키트 위아래를 뒤집어 작업해요)"
+      },
+      {
+        step: 12, tab: "body", section: "몸통 만들기", image: "images/step12.png",
+        substeps: [
+          "59프레임을 모터의 왼쪽 하단에 연결하기",
+          "29프레임을 모터 하단 오른쪽에 고정하기"
+        ],
+        caution: null
+      },
+      {
+        step: 13, tab: "body", section: "몸통 만들기", image: "images/step13.png",
+        substeps: [
+          "작은 기어에 축을 꽂은 후, 큰 기어 옆에 위치시킵니다."
+        ],
+        caution: null
+      },
+      {
+        step: 14, tab: "body", section: "몸통 만들기", image: "images/step14.png",
+        substeps: [
+          "반대편에도 작은 기어에 축을 꽂고, 큰 기어 옆에 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 15, tab: "body", section: "몸통 만들기", image: "images/step15.png",
+        substeps: [
+          "모터선이 있는 쪽의 3단 블록에 리벳 두 개를 꽂고, 그 위에 27 프레임을 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 16, tab: "body", section: "몸통 만들기", image: "images/step16.png",
+        substeps: [
+          "반대편 블록에 27프레임을 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 17, tab: "head", section: "강아지 머리 만들기", image: "images/step17.png",
+        substeps: [
+          "3단 블록의 끝부분에 리벳 2개를 꽂고, 그 위에 35프레임을 꽂기"
+        ],
+        caution: "📦 3단 블록 2개와 35프레임을 먼저 준비하세요"
+      },
+      {
+        step: 18, tab: "head", section: "강아지 머리 만들기", image: "images/step18.png",
+        substeps: [
+          "17번 단계에서 만든 블록을 방향을 바꿔 59프레임 끝에 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 19, tab: "head", section: "강아지 머리 만들기", image: "images/step19.png",
+        substeps: [
+          "37프레임의 양쪽 끝 위쪽과 아래쪽에 2단 블록을 꽂기",
+          "2단 블록 위에 37프레임을 꽂기"
+        ],
+        caution: "📦 37프레임 2개와 2단 블록 2개를 준비하세요"
+      },
+      {
+        step: 20, tab: "head", section: "강아지 머리 만들기", image: "images/step20.png",
+        substeps: [
+          "18번 단계에서 제작한 59프레임 키트의 중앙에 19번 단계에서 제작한 프레임을 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 21, tab: "head", section: "강아지 머리 만들기", image: "images/step21.png",
+        substeps: [
+          "20번 단계에서 만든 59프레임의 양쪽 끝에 2단 블록을 세워서 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 22, tab: "head", section: "강아지 머리 만들기", image: "images/step22.png",
+        substeps: [
+          "양쪽의 2단 블록에 35프레임을 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 23, tab: "head", section: "강아지 머리 만들기", image: "images/step23.png",
+        substeps: [
+          "39프레임의 오른쪽에서 네 번째 칸에 눈 블록을 꽂기",
+          "22번 단계의 2단 블록에 리벳 두 개를 꽂고, 눈 블록이 꽂힌 39프레임을 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 24, tab: "head", section: "강아지 머리 만들기", image: "images/step24.png",
+        substeps: [
+          "39프레임의 오른쪽에서 4번째 칸에 눈 블록을 꽂기",
+          "22번 단계의 반대편 2단 블록에 리벳 두 개를 꽂고, 눈 블록이 꽂힌 39프레임을 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 25, tab: "connect_legs", section: "머리 연결", image: "images/step25.png",
+        substeps: [
+          "몸통과 머리를 연결하세요."
+        ],
+        caution: null
+      },
+      {
+        step: 26, tab: "connect_legs", section: "머리 연결 (귀 만들기)", image: "images/step26.png",
+        substeps: [
+          "머리 위 59프레임 끝부분에서 한 칸 앞에 리벳 두 개를 꽂고, 1열 브라켓을 연결하여 귀를 만듭니다."
+        ],
+        caution: null
+      },
+      {
+        step: 27, tab: "connect_legs", section: "다리 만들기", image: "images/step27.png",
+        substeps: [
+          "29프레임에 리벳을 꽂은 후, 2열 브라켓의 긴 쪽을 리벳에 연결"
+        ],
+        caution: "⚠️ ※ 2개 만들기 (양쪽 다리에 쓰이도록 두 개 만듭니다)"
+      },
+      {
+        step: 28, tab: "connect_legs", section: "다리 만들기", image: "images/step28.png",
+        substeps: [
+          "27번 단계의 29프레임 끝에 리벳을 꽂고 19프레임을 꽂기",
+          "19프레임의 끝에 리벳 두 개를 꽂고, 39프레임의 오른쪽 끝 두 칸에 리벳을 연결"
+        ],
+        caution: null
+      },
+      {
+        step: 29, tab: "attach_paws", section: "몸통과 다리 연결하기", image: "images/step29.png",
+        substeps: [
+          "다리 모양의 39프레임에서 아래쪽 중앙의 두 번째 칸에 큰 기어가 장착된 축을 끼우고 부시로 고정",
+          "강아지 몸통의 315프레임 위쪽 끝에 리벳을 삽입하고, 강아지 다리의 29프레임에 위치한 2열 브라켓에서 한 칸 위쪽에 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 30, tab: "attach_paws", section: "몸통과 다리 연결하기", image: "images/step30.png",
+        substeps: [
+          "강아지 다리의 축이 꽂힌 39프레임 제일 아래와 4칸 위쪽에 3단 블록을 끼워 넣기",
+          "3단 블록의 양쪽에 15프레임 두 개를 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 31, tab: "attach_paws", section: "몸통과 다리 연결하기", image: "images/step31.png",
+        substeps: [
+          "35프레임을 상단에 덮기"
+        ],
+        caution: null
+      },
+      {
+        step: 32, tab: "attach_paws", section: "반대쪽 다리 만들기", image: "images/step32.png",
+        substeps: [
+          "반대쪽도 같은 방법으로 연결"
+        ],
+        caution: null
+      },
+      {
+        step: 33, tab: "attach_paws", section: "반대편 다리를 만들어 연결하기", image: "images/step33.png",
+        substeps: [
+          "다리 모양의 39프레임에서 아래쪽 중앙의 두 번째 칸에 큰 기어가 장착된 축을 끼우고 부시로 고정",
+          "강아지 몸통의 315프레임 위쪽 끝에 리벳을 삽입하고, 강아지 다리의 29프레임에 위치한 2열 브라켓에서 한 칸 위쪽에 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 34, tab: "attach_paws", section: "반대편 다리를 만들어 연결하기", image: "images/step34.png",
+        substeps: [
+          "강아지 다리의 축이 꽂힌 39프레임 제일 아래와 4칸 위쪽에 3단 블록을 끼워 넣기",
+          "3단 블록의 양쪽에 15프레임 두 개를 꽂기"
+        ],
+        caution: null
+      },
+      {
+        step: 35, tab: "attach_paws", section: "반대편 다리를 만들어 연결하기", image: "images/step35.png",
+        substeps: [
+          "35프레임을 상단에 덮기"
+        ],
+        caution: null
+      },
+      {
+        step: 36, tab: "attach_paws", section: "강아지의 뒷발바닥", image: "images/step36.png",
+        substeps: [
+          "키트를 뒤집고 3단 블록에 리벳을 두 개 꽂기",
+          "25프레임을 3단 블록에 장착"
+        ],
+        caution: "🔄 반대로 뒤집기 (키트를 뒤집어 바닥면에 장착해요)"
+      },
+      {
+        step: 37, tab: "tail_finish", section: "강아지 꼬리 연결", image: "images/step37.png",
+        substeps: [
+          "2단 블록에 90도 프레임 2개를 꽂아 꼬리 만들기"
+        ],
+        caution: null
+      },
+      {
+        step: 38, tab: "tail_finish", section: "강아지 꼬리 연결", image: "images/step38.png",
+        substeps: [
+          "37번 단계에서 만든 꼬리를 몸통 뒤쪽에 연결"
+        ],
+        caution: null
+      },
+      {
+        step: 39, tab: "tail_finish", section: "강아지 완성 & 센서 연결", image: "images/step39.png",
+        substeps: [
+          "강아지 머리 상단 프레임에 IR센서를 장착하고 3P 케이블로 연결하기",
+          "전체 부품 결합 상태 및 바퀴·다리의 가동 부위를 최종 확인합니다!"
+        ],
+        caution: "🎉 축하합니다! 나만의 AI 반려봇 조립이 완료되었습니다!"
+      }
+    ];
+
+    /* =========================================================
+       APPLICATION STATE
+       ========================================================= */
+    let currentStep = 1; // 1 to 39
+    let currentView = 'prep'; // 'prep', 'step', 'finish'
+    let completedSteps = new Set();
+    let prepCheckedItems = new Set();
+
+    // Load from LocalStorage
+    try {
+      const savedSteps = localStorage.getItem('dog_robot_completed_steps');
+      if (savedSteps) {
+        completedSteps = new Set(JSON.parse(savedSteps));
+      }
+      const savedPrep = localStorage.getItem('dog_robot_prep_checked');
+      if (savedPrep) {
+        prepCheckedItems = new Set(JSON.parse(savedPrep));
+      }
+      const savedStep = localStorage.getItem('dog_robot_current_step');
+      if (savedStep) {
+        currentStep = parseInt(savedStep, 10) || 1;
+      }
+    } catch (e) {
+      console.warn("LocalStorage access failed:", e);
+    }
+
+    /* =========================================================
+       DOM ELEMENTS
+       ========================================================= */
+    const stepView = document.getElementById('step-view');
+    const prepView = document.getElementById('prep-view');
+    const finishView = document.getElementById('finish-view');
+
+    const stepImg = document.getElementById('step-img');
+    const stepImgTitle = document.getElementById('step-img-title');
+    const stepOverlayBadge = document.getElementById('step-overlay-badge');
+    const stepSectionName = document.getElementById('step-section-name');
+    const stepLargeNum = document.getElementById('step-large-num');
+    const stepHeadingText = document.getElementById('step-heading-text');
+    const stepCautionBox = document.getElementById('step-caution-box');
+    const stepCautionText = document.getElementById('step-caution-text');
+    const stepInstList = document.getElementById('step-inst-list');
+    const stepStatusPill = document.getElementById('step-status-pill');
+    const statusIcon = document.getElementById('status-icon');
+    const statusText = document.getElementById('status-text');
+
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnCheckStep = document.getElementById('btn-check-step');
+    const btnCheckIcon = document.getElementById('btn-check-icon');
+    const btnCheckLabel = document.getElementById('btn-check-label');
+    const footerStepNum = document.getElementById('footer-step-num');
+
+    const progressBarFill = document.getElementById('progress-bar-fill');
+    const progressText = document.getElementById('progress-text');
+    const progressPct = document.getElementById('progress-pct');
+
+    const tabsBar = document.getElementById('tabs-bar');
+    const listModal = document.getElementById('list-modal');
+    const modalStepsGrid = document.getElementById('modal-steps-grid');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    /* =========================================================
+       INITIALIZATION
+       ========================================================= */
+    function init() {
+      renderPrepChecklist();
+      renderModalGrid();
+      updateProgress();
+      updateTabBadges();
+
+      // Check URL hash or start with prep
+      if (window.location.hash.startsWith('#step')) {
+        const s = parseInt(window.location.hash.replace('#step', ''), 10);
+        if (s >= 1 && s <= 39) {
+          goToStep(s);
+          return;
+        }
+      }
+      switchView('prep');
+    }
+
+    /* =========================================================
+       VIEW SWITCHER
+       ========================================================= */
+    function switchView(viewName) {
+      currentView = viewName;
+      stepView.style.display = (viewName === 'step') ? 'flex' : 'none';
+      prepView.classList.toggle('active', viewName === 'prep');
+      finishView.classList.toggle('active', viewName === 'finish');
+
+      // Update tabs active state
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const tab = btn.dataset.tab;
+        if (viewName === 'prep' && tab === 'prep') {
+          btn.classList.add('active');
+        } else if (viewName === 'finish' && tab === 'finish') {
+          btn.classList.add('active');
+        } else if (viewName === 'step' && tab === getCurrentStepTab()) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Update footer controls
+      if (viewName === 'prep') {
+        btnPrev.disabled = true;
+        btnNext.disabled = false;
+        btnNext.innerHTML = '<span>조립 시작 ▶</span>';
+        btnCheckStep.style.display = 'none';
+        footerStepNum.innerText = '준비 단계';
+      } else if (viewName === 'finish') {
+        btnPrev.disabled = false;
+        btnNext.disabled = true;
+        btnNext.innerHTML = '<span>완료됨 🎉</span>';
+        btnCheckStep.style.display = 'none';
+        footerStepNum.innerText = '최종 완성';
+        triggerConfetti();
+      } else {
+        btnCheckStep.style.display = 'inline-flex';
+        btnNext.innerHTML = '<span>다음 단계</span><span>▶</span>';
+        renderStep(currentStep);
+      }
+    }
+
+    function getCurrentStepTab() {
+      const data = stepsData[currentStep - 1];
+      return data ? data.tab : 'body';
+    }
+
+    /* =========================================================
+       STEP RENDERING
+       ========================================================= */
+    function renderStep(stepNum) {
+      currentStep = stepNum;
+      window.location.hash = `#step${stepNum}`;
+      localStorage.setItem('dog_robot_current_step', stepNum);
+
+      const data = stepsData[stepNum - 1];
+      if (!data) return;
+
+      const padNum = String(stepNum).padStart(2, '0');
+      stepOverlayBadge.innerText = `Step ${padNum}`;
+      stepLargeNum.innerText = padNum;
+      stepHeadingText.innerText = `${data.section} (${stepNum}단계)`;
+      stepSectionName.innerText = data.section;
+      stepImgTitle.innerText = `${stepNum}번 조립 도면`;
+      stepImg.src = data.image;
+
+      // Status Pill
+      const isDone = completedSteps.has(stepNum);
+      if (isDone) {
+        stepStatusPill.className = 'step-status-pill done';
+        statusIcon.innerText = '✓';
+        statusText.innerText = '완료됨';
+        btnCheckStep.className = 'check-step-btn completed';
+        btnCheckIcon.innerText = '✓';
+        btnCheckLabel.innerText = '완료 완료됨 (클릭 시 취소)';
+      } else {
+        stepStatusPill.className = 'step-status-pill pending';
+        statusIcon.innerText = '⏳';
+        statusText.innerText = '진행 중';
+        btnCheckStep.className = 'check-step-btn';
+        btnCheckIcon.innerText = '⬜';
+        btnCheckLabel.innerText = '이 단계 완료 체크';
+      }
+
+      // Caution / Highlight
+      if (data.caution) {
+        stepCautionBox.style.display = 'flex';
+        stepCautionText.innerText = data.caution;
+      } else {
+        stepCautionBox.style.display = 'none';
+      }
+
+      // Instructions List
+      stepInstList.innerHTML = '';
+      data.substeps.forEach((text, idx) => {
+        const item = document.createElement('div');
+        item.className = 'inst-item';
+        item.innerHTML = `
+          <div class="inst-badge">${idx + 1}</div>
+          <div class="inst-text">${text}</div>
+        `;
+        stepInstList.appendChild(item);
+      });
+
+      // Update Navigation Buttons
+      btnPrev.disabled = (stepNum === 1);
+      footerStepNum.innerText = `Step ${padNum}`;
+
+      // Update active tab button highlight
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === data.tab);
+      });
+
+      // Scroll instruction card to top
+      document.querySelector('.step-info-col').scrollTop = 0;
+    }
+
+    function goToStep(stepNum) {
+      if (stepNum < 1) stepNum = 1;
+      if (stepNum > 39) {
+        switchView('finish');
+        return;
+      }
+      switchView('step');
+      renderStep(stepNum);
+    }
+
+    /* =========================================================
+       TOGGLE COMPLETION & SOUND SYNTHESIS
+       ========================================================= */
+    function toggleStepCompletion(stepNum) {
+      if (completedSteps.has(stepNum)) {
+        completedSteps.delete(stepNum);
+      } else {
+        completedSteps.add(stepNum);
+        playSuccessTone();
+      }
+      try {
+        localStorage.setItem('dog_robot_completed_steps', JSON.stringify([...completedSteps]));
+      } catch (e) {}
+
+      updateProgress();
+      updateTabBadges();
+      renderStep(stepNum);
+      renderModalGrid();
+    }
+
+    function playSuccessTone() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15); // A5
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       PROGRESS CALCULATION
+       ========================================================= */
+    function updateProgress() {
+      const count = completedSteps.size;
+      const pct = Math.round((count / 39) * 100);
+      progressBarFill.style.width = `${pct}%`;
+      progressText.innerText = `${count} / 39단계 완료`;
+      progressPct.innerText = `${pct}%`;
+    }
+
+    function updateTabBadges() {
+      const tabCounts = { body: 0, head: 0, connect_legs: 0, attach_paws: 0, tail_finish: 0 };
+      completedSteps.forEach(s => {
+        const d = stepsData[s - 1];
+        if (d && tabCounts[d.tab] !== undefined) {
+          tabCounts[d.tab]++;
+        }
+      });
+      document.getElementById('badge-body').innerText = `${tabCounts.body}/16`;
+      document.getElementById('badge-head').innerText = `${tabCounts.head}/8`;
+      document.getElementById('badge-connect_legs').innerText = `${tabCounts.connect_legs}/4`;
+      document.getElementById('badge-attach_paws').innerText = `${tabCounts.attach_paws}/8`;
+      document.getElementById('badge-tail_finish').innerText = `${tabCounts.tail_finish}/3`;
+    }
+
+    /* =========================================================
+       PREPARATION CHECKLIST RENDERING
+       ========================================================= */
+    function renderPrepChecklist() {
+      const container = document.getElementById('prep-checklist-items');
+      container.innerHTML = '';
+      partsList.forEach((item, index) => {
+        const div = document.createElement('div');
+        const isChecked = prepCheckedItems.has(index);
+        div.className = `check-item ${isChecked ? 'checked' : ''}`;
+        div.innerHTML = `
+          <input type="checkbox" id="prep-${index}" ${isChecked ? 'checked' : ''}>
+          <label class="check-item-label" for="prep-${index}">${item.name}</label>
+          <span class="check-item-count">${item.count}</span>
+        `;
+        div.addEventListener('click', (e) => {
+          if (e.target.tagName !== 'INPUT') {
+            const cb = div.querySelector('input');
+            cb.checked = !cb.checked;
+          }
+          const cb = div.querySelector('input');
+          if (cb.checked) {
+            prepCheckedItems.add(index);
+            div.classList.add('checked');
+          } else {
+            prepCheckedItems.delete(index);
+            div.classList.remove('checked');
+          }
+          localStorage.setItem('dog_robot_prep_checked', JSON.stringify([...prepCheckedItems]));
+          updatePrepCountBadge();
+        });
+        container.appendChild(div);
+      });
+      updatePrepCountBadge();
+    }
+
+    function updatePrepCountBadge() {
+      document.getElementById('prep-checked-count').innerText = `${prepCheckedItems.size} / ${partsList.length} 준비 완료`;
+    }
+
+    /* =========================================================
+       MODAL: ALL 39 STEPS GRID
+       ========================================================= */
+    function renderModalGrid() {
+      modalStepsGrid.innerHTML = '';
+      stepsData.forEach(d => {
+        const isDone = completedSteps.has(d.step);
+        const isActive = (currentView === 'step' && currentStep === d.step);
+        const card = document.createElement('div');
+        card.className = `grid-step-card ${isDone ? 'done' : ''} ${isActive ? 'active' : ''}`;
+        card.innerHTML = `
+          <img src="${d.image}" alt="Step ${d.step}" class="grid-thumb" loading="lazy">
+          <div class="grid-label">Step ${String(d.step).padStart(2, '0')}</div>
+        `;
+        card.addEventListener('click', () => {
+          listModal.classList.remove('active');
+          goToStep(d.step);
+        });
+        modalStepsGrid.appendChild(card);
+      });
+    }
+
+    /* =========================================================
+       LIGHTBOX VIEWER
+       ========================================================= */
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add('active');
+    }
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+
+    document.getElementById('step-image-body').addEventListener('click', () => {
+      openLightbox(stepImg.src);
+    });
+    document.getElementById('zoom-hint-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openLightbox(stepImg.src);
+    });
+    document.getElementById('prep-img-wrap').addEventListener('click', () => {
+      openLightbox('images/parts_overview.png');
+    });
+    document.getElementById('motor-guide-img').addEventListener('click', () => {
+      openLightbox('images/motor_connection.png');
+    });
+
+    /* =========================================================
+       EVENT LISTENERS
+       ========================================================= */
+    // Tab Clicks
+    tabsBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      const tab = btn.dataset.tab;
+      if (tab === 'prep') {
+        switchView('prep');
+      } else if (tab === 'finish') {
+        switchView('finish');
+      } else {
+        const startStep = parseInt(btn.dataset.start, 10) || 1;
+        goToStep(startStep);
+      }
+    });
+
+    // Prev / Next Navigation
+    btnPrev.addEventListener('click', () => {
+      if (currentView === 'finish') {
+        goToStep(39);
+      } else if (currentView === 'step') {
+        if (currentStep > 1) {
+          goToStep(currentStep - 1);
+        } else {
+          switchView('prep');
+        }
+      }
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (currentView === 'prep') {
+        goToStep(1);
+      } else if (currentView === 'step') {
+        if (currentStep < 39) {
+          goToStep(currentStep + 1);
+        } else {
+          switchView('finish');
+        }
+      }
+    });
+
+    // Check Step Complete
+    btnCheckStep.addEventListener('click', () => {
+      if (currentView === 'step') {
+        toggleStepCompletion(currentStep);
+      }
+    });
+
+    // Prep View Actions
+    document.getElementById('btn-start-assembly').addEventListener('click', () => {
+      goToStep(1);
+    });
+
+    document.getElementById('btn-check-all-prep').addEventListener('click', () => {
+      const allChecked = (prepCheckedItems.size === partsList.length);
+      if (allChecked) {
+        prepCheckedItems.clear();
+      } else {
+        partsList.forEach((_, i) => prepCheckedItems.add(i));
+      }
+      localStorage.setItem('dog_robot_prep_checked', JSON.stringify([...prepCheckedItems]));
+      renderPrepChecklist();
+    });
+
+    // Modal List View
+    document.getElementById('btn-toggle-list').addEventListener('click', () => {
+      renderModalGrid();
+      listModal.classList.add('active');
+    });
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      listModal.classList.remove('active');
+    });
+    listModal.addEventListener('click', (e) => {
+      if (e.target === listModal) {
+        listModal.classList.remove('active');
+      }
+    });
+
+    // Reset All Progress
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (confirm("조립 및 준비물 체크 진행률을 모두 초기화할까요?")) {
+        completedSteps.clear();
+        prepCheckedItems.clear();
+        localStorage.removeItem('dog_robot_completed_steps');
+        localStorage.removeItem('dog_robot_prep_checked');
+        localStorage.removeItem('dog_robot_current_step');
+        updateProgress();
+        updateTabBadges();
+        renderPrepChecklist();
+        renderModalGrid();
+        goToStep(1);
+      }
+    });
+
+    // Keyboard Shortcuts (Chromebook & Desktop)
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        btnPrev.click();
+      } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
+        btnNext.click();
+      } else if (e.key === ' ' || e.key === 'Enter') {
+        if (currentView === 'step') {
+          e.preventDefault();
+          btnCheckStep.click();
+        }
+      } else if (e.key === 'Escape') {
+        if (listModal.classList.contains('active')) {
+          listModal.classList.remove('active');
+        } else if (lightbox.classList.contains('active')) {
+          lightbox.classList.remove('active');
+        }
+      }
+    });
+
+    /* =========================================================
+       CONFETTI CANNON ANIMATION
+       ========================================================= */
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#2563EB', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899'];
+
+      for (let i = 0; i < 120; i++) {
+        particles.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+          y: canvas.height * 0.4,
+          vx: (Math.random() - 0.5) * 12,
+          vy: (Math.random() - 0.8) * 14,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10,
+          opacity: 1
+        });
+      }
+
+      let animId;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35; // gravity
+          p.rotation += p.vRot;
+          p.opacity -= 0.007;
+
+          if (p.opacity > 0) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = p.opacity;
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            ctx.restore();
+          }
+        });
+        if (alive) {
+          animId = requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          cancelAnimationFrame(animId);
+        }
+      }
+      animate();
+    }
+
+    // Start App
+    init();
+  </script>
+</body>
+</html>
