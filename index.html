@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>IOT AI 반려봇 조립 따라하기 (KT AI 코디니)</title>
+  <title>KT AI 코디니 IOT AI 반려봇 조립 따라하기</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -16,10 +16,8 @@
       --kt-red: #ED1C24;
       --accent-green: #10B981;
       --accent-green-light: #ECFDF5;
-      --accent-green-border: #A7F3D0;
       --accent-amber: #F59E0B;
       --accent-amber-light: #FFFBEB;
-      --accent-amber-border: #FDE68A;
       --accent-red: #EF4444;
       --accent-red-light: #FEF2F2;
       --accent-red-border: #FECACA;
@@ -29,9 +27,9 @@
       --text-muted: #64748B;
       --text-sub: #475569;
       --border-color: #E2E8F0;
-      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.08);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.08);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 18px;
@@ -70,7 +68,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 16px;
+      padding: 10px 20px;
       gap: 12px;
     }
 
@@ -93,7 +91,7 @@
     }
 
     .app-title-text {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       color: #0F172A;
       display: flex;
@@ -101,54 +99,13 @@
       gap: 6px;
     }
 
-    .app-title-sub {
-      color: #2563EB;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .action-btn {
-      background: #F1F5F9;
-      border: 1px solid var(--border-color);
-      color: var(--text-sub);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
-
-    .action-btn:hover {
-      background: #E2E8F0;
-      color: var(--text-main);
-    }
-
-    .action-btn.primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .action-btn.primary:hover {
-      background: var(--primary-dark);
-    }
-
     /* Tabs Bar */
     .tabs-bar {
       display: flex;
       align-items: center;
       overflow-x: auto;
-      padding: 0 12px 6px;
-      gap: 6px;
+      padding: 0 16px 8px;
+      gap: 8px;
       scrollbar-width: none;
     }
     .tabs-bar::-webkit-scrollbar {
@@ -159,13 +116,13 @@
       background: #F8FAFC;
       border: 1px solid #E2E8F0;
       color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 16px;
       border-radius: 20px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -180,7 +137,7 @@
       background: #1E293B;
       color: #FFFFFF;
       border-color: #1E293B;
-      box-shadow: 0 2px 4px rgba(30, 41, 59, 0.2);
+      box-shadow: 0 2px 6px rgba(30, 41, 59, 0.2);
     }
 
     .tab-btn.prep.active {
@@ -189,96 +146,119 @@
       color: #fff;
     }
 
-    .tab-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.2);
-    }
-    .tab-btn:not(.active) .tab-badge {
-      background: #E2E8F0;
-      color: #64748B;
+    .tab-btn.finish.active {
+      background: #7C3AED;
+      border-color: #7C3AED;
+      color: #fff;
     }
 
-    /* Overall Progress Bar */
-    .progress-strip {
-      background: #F1F5F9;
-      padding: 4px 16px 6px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-top: 1px solid #F1F5F9;
-    }
-
-    .progress-bar-container {
-      flex: 1;
-      height: 8px;
-      background: #E2E8F0;
-      border-radius: 4px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #2563EB 0%, #10B981 100%);
-      width: 0%;
-      border-radius: 4px;
-      transition: width 0.3s ease;
-    }
-
-    .progress-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-sub);
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .progress-pct {
-      color: var(--primary);
-      font-weight: 800;
-    }
-
-    /* Main Container (Flex 1, Fits screen) */
+    /* Main Container */
     main.app-main {
       flex: 1;
       min-height: 0;
       display: flex;
       position: relative;
       background: var(--bg);
+      overflow-y: auto;
     }
 
-    /* VIEW 1: STEP VIEW (Chromebook 2-column, fits 100vh) */
+    /* =========================================================
+       VIEW 1: STEP ASSEMBLY VIEW (STACKED LAYOUT)
+       ========================================================= */
     .step-view {
       flex: 1;
       display: flex;
+      flex-direction: column;
+      max-width: 980px;
+      margin: 0 auto;
+      width: 100%;
       height: 100%;
-      padding: 12px 16px;
-      gap: 16px;
+      padding: 12px 18px;
+      gap: 12px;
       min-height: 0;
+      overflow-y: auto;
     }
 
-    /* Left: Image Card */
-    .step-image-col {
-      flex: 1.15;
-      min-width: 0;
-      height: 100%;
+    /* Jump Return Banner (Appears when student clicks a step link) */
+    .jump-return-banner {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+      border: 1.5px solid #93C5FD;
+      color: #1E40AF;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.1);
+      animation: bannerSlideDown 0.2s ease-out;
+      flex-shrink: 0;
+    }
+    .jump-return-banner.active {
       display: flex;
-      flex-direction: column;
+    }
+    @keyframes bannerSlideDown {
+      from { transform: translateY(-8px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .jump-return-msg {
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .jump-return-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .jump-return-btn {
+      background: #2563EB;
+      color: #FFFFFF;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s ease;
+    }
+    .jump-return-btn:hover {
+      background: #1D4ED8;
+    }
+    .jump-return-close {
+      background: transparent;
+      border: none;
+      color: #64748B;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .jump-return-close:hover {
+      color: #0F172A;
+      background: rgba(0,0,0,0.05);
+    }
+
+    /* Drawing Card (Top) */
+    .step-image-card {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-sm);
-      position: relative;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
     }
 
     .step-image-header {
-      padding: 8px 14px;
+      padding: 8px 16px;
       background: #FAF5FF;
       border-bottom: 1px solid #F3E8FF;
       display: flex;
@@ -288,7 +268,7 @@
     }
 
     .step-image-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #7E22CE;
       display: flex;
@@ -297,25 +277,40 @@
     }
 
     .step-image-zoom-hint {
-      font-size: 11px;
-      font-weight: 600;
-      color: #9333EA;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7E22CE;
       background: #F3E8FF;
-      padding: 2px 8px;
+      padding: 4px 10px;
       border-radius: 12px;
       cursor: pointer;
+      border: 1px solid #E9D5FF;
+      transition: all 0.15s ease;
+    }
+    .step-image-zoom-hint:hover {
+      background: #E9D5FF;
+      color: #6B21A8;
     }
 
     .step-image-body {
-      flex: 1;
-      min-height: 0;
+      height: 380px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: #FFFFFF;
-      padding: 8px;
+      padding: 10px;
       cursor: zoom-in;
       position: relative;
+    }
+    @media (max-height: 800px) {
+      .step-image-body {
+        height: 300px;
+      }
+    }
+    @media (max-width: 768px) {
+      .step-image-body {
+        height: 260px;
+      }
     }
 
     .step-img-elem {
@@ -340,27 +335,24 @@
       color: #fff;
       font-size: 13px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 20px;
       backdrop-filter: blur(4px);
       letter-spacing: 0.5px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
 
-    /* Right: Instruction Card */
-    .step-info-col {
-      flex: 1;
-      min-width: 0;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
+    /* Instruction Card (Bottom) */
+    .step-info-card {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-sm);
-      overflow-y: auto;
       padding: 16px 20px;
-      gap: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
     }
 
     .step-info-top {
@@ -368,7 +360,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .section-pill {
@@ -384,30 +375,10 @@
       gap: 6px;
     }
 
-    .step-status-pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 20px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .step-status-pill.done {
-      background: #ECFDF5;
-      color: #065F46;
-      border: 1px solid #A7F3D0;
-    }
-    .step-status-pill.pending {
-      background: #FFFBEB;
-      color: #92400E;
-      border: 1px solid #FDE68A;
-    }
-
     .step-heading {
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      gap: 12px;
       border-bottom: 2px solid #F1F5F9;
       padding-bottom: 10px;
     }
@@ -425,7 +396,7 @@
       color: #0F172A;
     }
 
-    /* Red / Highlight Caution Box */
+    /* Red / Caution Box */
     .caution-box {
       background: #FEF2F2;
       border: 1.5px solid #FECACA;
@@ -434,12 +405,6 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      animation: pulseGlow 2s infinite ease-in-out;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { border-color: #FECACA; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-      50% { border-color: #F87171; box-shadow: 0 0 8px 0 rgba(239, 68, 68, 0.2); }
     }
 
     .caution-icon {
@@ -452,17 +417,17 @@
     }
 
     .caution-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #B91C1C;
       margin-bottom: 2px;
     }
 
     .caution-desc {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       color: #DC2626;
-      line-height: 1.4;
+      line-height: 1.5;
     }
 
     /* Instruction List */
@@ -470,7 +435,6 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      flex: 1;
     }
 
     .inst-item {
@@ -506,28 +470,100 @@
     }
 
     .inst-text {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 600;
-      line-height: 1.5;
+      line-height: 1.6;
       color: #1E293B;
-      padding-top: 2px;
+      padding-top: 1px;
       word-break: keep-all;
+      flex: 1;
     }
 
-    /* Quick Tips Box */
+    /* =========================================================
+       STEP REFERENCE LINKS (CLICKABLE STEP PILL)
+       ========================================================= */
+    .step-ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #EEF2FF;
+      color: #2563EB;
+      border: 1.5px solid #C7D2FE;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.95em;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      vertical-align: baseline;
+      margin: 0 2px;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.08);
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: underline;
+      text-decoration-color: #93C5FD;
+      text-underline-offset: 3px;
+      line-height: 1.3;
+    }
+
+    .step-ref-link:hover {
+      background: #2563EB;
+      color: #FFFFFF;
+      border-color: #1D4ED8;
+      text-decoration: none;
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 4px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .step-ref-link:active {
+      transform: scale(0.96);
+    }
+
+    .step-ref-link .ref-icon {
+      font-size: 11px;
+    }
+
+    .step-ref-link .ref-arrow {
+      font-size: 11px;
+      font-weight: 900;
+      opacity: 0.8;
+      transition: transform 0.15s ease;
+    }
+
+    .step-ref-link:hover .ref-arrow {
+      transform: translate(1px, -1px);
+      opacity: 1;
+    }
+
+    /* Caution box variant for step link */
+    .caution-desc .step-ref-link {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border-color: #FCA5A5;
+      text-decoration-color: #F87171;
+    }
+    .caution-desc .step-ref-link:hover {
+      background: #DC2626;
+      color: #FFFFFF;
+      border-color: #991B1B;
+    }
+
+    /* Educational Tips Box */
     .tips-box {
       background: #F0FDF4;
       border: 1px dashed #86EFAC;
       border-radius: var(--radius-sm);
-      padding: 8px 12px;
-      font-size: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
       color: #15803D;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    /* VIEW 2: PREPARATION (PARTS CHECKLIST) */
+    /* =========================================================
+       VIEW 2: PREPARATION VIEW (CLEAN PARTS REFERENCE)
+       ========================================================= */
     .prep-view {
       position: absolute;
       inset: 0;
@@ -543,7 +579,7 @@
     }
 
     .prep-container {
-      max-width: 1280px;
+      max-width: 1200px;
       margin: 0 auto;
       width: 100%;
       display: flex;
@@ -570,14 +606,28 @@
       margin-bottom: 4px;
     }
     .prep-banner-title p {
-      font-size: 13px;
-      opacity: 0.9;
+      font-size: 13.5px;
+      opacity: 0.92;
     }
 
-    .prep-banner-actions {
-      display: flex;
+    .prep-banner-btn {
+      background: #FFFFFF;
+      color: #065F46;
+      border: none;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 9px 18px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .prep-banner-btn:hover {
+      background: #ECFDF5;
+      transform: translateY(-1px);
     }
 
     .prep-content-grid {
@@ -610,7 +660,7 @@
     }
 
     .prep-image-wrap {
-      padding: 12px;
+      padding: 14px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -624,28 +674,32 @@
       border-radius: 8px;
     }
 
-    .prep-checklist-card {
+    .prep-parts-card {
       background: #FFFFFF;
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      max-height: 600px;
     }
 
-    .prep-checklist-header {
+    .prep-parts-header {
       padding: 12px 16px;
       background: #F8FAFC;
       border-bottom: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
     }
 
-    .prep-stat-badge {
-      font-size: 13px;
+    .prep-parts-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .prep-parts-count-badge {
+      font-size: 12.5px;
       font-weight: 800;
       color: #059669;
       background: #ECFDF5;
@@ -654,68 +708,56 @@
       border-radius: 12px;
     }
 
-    .checklist-items-scroll {
-      overflow-y: auto;
+    .prep-parts-grid {
       padding: 12px 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 8px;
+      max-height: 600px;
+      overflow-y: auto;
     }
 
-    .check-item {
+    .part-item-card {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
       background: #F8FAFC;
       border: 1px solid var(--border-color);
       padding: 8px 12px;
       border-radius: var(--radius-sm);
-      cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .check-item:hover {
-      background: #F1F5F9;
+    .part-item-card:hover {
+      background: #FFFFFF;
       border-color: #CBD5E1;
+      box-shadow: var(--shadow-sm);
     }
 
-    .check-item.checked {
-      background: #ECFDF5;
-      border-color: #6EE7B7;
-    }
-
-    .check-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: #10B981;
-      cursor: pointer;
-    }
-
-    .check-item-label {
-      flex: 1;
+    .part-name-tag {
       font-size: 13.5px;
       font-weight: 700;
       color: #1E293B;
-    }
-    .check-item.checked .check-item-label {
-      color: #065F46;
-      text-decoration: line-through;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .check-item-count {
+    .part-count-tag {
       font-size: 12px;
       font-weight: 800;
       color: #2563EB;
       background: #EFF6FF;
-      padding: 2px 6px;
+      border: 1px solid #BFDBFE;
+      padding: 2px 7px;
       border-radius: 6px;
-    }
-    .check-item.checked .check-item-count {
-      color: #059669;
-      background: #D1FAE5;
+      white-space: nowrap;
     }
 
-    /* VIEW 3: COMPLETION VIEW (FINAL CELEBRATION & CODING GUIDE) */
+    /* =========================================================
+       VIEW 3: COMPLETION VIEW
+       ========================================================= */
     .finish-view {
       position: absolute;
       inset: 0;
@@ -746,15 +788,12 @@
       border-radius: var(--radius-xl);
       text-align: center;
       box-shadow: var(--shadow-lg);
-      position: relative;
-      overflow: hidden;
     }
 
     .hero-celebrate h1 {
       font-size: 26px;
       font-weight: 900;
       margin-bottom: 8px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
     }
     .hero-celebrate p {
       font-size: 15px;
@@ -870,31 +909,27 @@
       box-shadow: 0 6px 12px -2px rgba(237, 28, 36, 0.4);
     }
 
-    /* Fixed Bottom Navigation Control Bar */
+    /* =========================================================
+       FIXED BOTTOM NAVIGATION BAR (SIMPLE: PREV & NEXT ONLY)
+       ========================================================= */
     footer.app-footer {
       background: #FFFFFF;
       border-top: 1px solid var(--border-color);
-      padding: 10px 20px;
+      padding: 10px 24px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       z-index: 30;
       box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.04);
     }
 
-    .footer-left, .footer-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .nav-btn {
       height: 44px;
-      padding: 0 20px;
+      padding: 0 22px;
       border-radius: var(--radius-md);
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       border: 1.5px solid var(--border-color);
       background: #FFFFFF;
@@ -928,191 +963,23 @@
       border-color: var(--primary-dark);
     }
 
-    .check-step-btn {
-      height: 44px;
-      padding: 0 22px;
-      border-radius: var(--radius-md);
-      font-size: 14px;
-      font-weight: 800;
-      border: 2px solid #E2E8F0;
-      background: #F8FAFC;
-      color: #475569;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .check-step-btn:hover {
-      background: #F1F5F9;
-      border-color: #CBD5E1;
-    }
-
-    .check-step-btn.completed {
-      background: #10B981;
-      border-color: #10B981;
-      color: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.35);
-    }
-
-    .check-step-btn.completed:hover {
-      background: #059669;
-      border-color: #059669;
-    }
-
     .step-counter-pill {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--text-main);
       background: #F1F5F9;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: var(--radius-md);
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
-    .step-counter-pill span {
+    .step-counter-pill span.cur-num {
       color: var(--primary);
       font-weight: 900;
     }
 
-    /* Modal: All Steps Grid Drawer */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      backdrop-filter: blur(4px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-overlay.active {
-      display: flex;
-    }
-
-    .modal-card {
-      background: #FFFFFF;
-      border-radius: var(--radius-xl);
-      max-width: 900px;
-      width: 100%;
-      max-height: 85vh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
-      overflow: hidden;
-      animation: modalSlideUp 0.25s ease-out;
-    }
-
-    @keyframes modalSlideUp {
-      from { transform: translateY(20px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .modal-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #F8FAFC;
-    }
-
-    .modal-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .modal-close-btn {
-      background: #E2E8F0;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: 800;
-      color: #475569;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-close-btn:hover {
-      background: #CBD5E1;
-      color: #0F172A;
-    }
-
-    .modal-body {
-      padding: 16px 20px;
-      overflow-y: auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-      gap: 12px;
-    }
-
-    .grid-step-card {
-      background: #FFFFFF;
-      border: 1.5px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 8px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-      position: relative;
-    }
-
-    .grid-step-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .grid-step-card.active {
-      border-color: var(--primary);
-      background: #EFF6FF;
-    }
-
-    .grid-step-card.done {
-      border-color: #10B981;
-    }
-    .grid-step-card.done::after {
-      content: '✓';
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      width: 18px;
-      height: 18px;
-      background: #10B981;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .grid-thumb {
-      width: 100%;
-      height: 80px;
-      object-fit: contain;
-      background: #F8FAFC;
-      border-radius: 6px;
-    }
-
-    .grid-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: #1E293B;
-    }
-
-    /* Image Lightbox Modal */
+    /* Lightbox Modal */
     .lightbox-overlay {
       position: fixed;
       inset: 0;
@@ -1144,7 +1011,7 @@
       z-index: 99;
     }
 
-    /* RESPONSIVE: Mobile screens (height auto scroll or mobile stacked) */
+    /* Responsive Adjustments */
     @media (max-width: 860px) {
       body {
         height: 100%;
@@ -1154,42 +1021,27 @@
         overflow-y: visible;
       }
       .step-view {
-        flex-direction: column;
         height: auto;
         padding: 12px;
-        gap: 12px;
-      }
-      .step-image-col {
-        height: 320px;
-        flex: none;
-      }
-      .step-info-col {
-        height: auto;
-        flex: none;
-        overflow-y: visible;
-        padding: 14px;
       }
       .prep-content-grid, .guide-grid {
         grid-template-columns: 1fr;
       }
       .app-title-text {
-        font-size: 15px;
+        font-size: 15.5px;
       }
       footer.app-footer {
         position: sticky;
         bottom: 0;
-        padding: 8px 12px;
+        padding: 8px 14px;
       }
       .nav-btn {
-        padding: 0 14px;
-        font-size: 13px;
-      }
-      .check-step-btn {
-        padding: 0 14px;
-        font-size: 13px;
+        padding: 0 16px;
+        font-size: 13.5px;
       }
       .step-counter-pill {
-        display: none;
+        font-size: 13px;
+        padding: 6px 10px;
       }
     }
   </style>
@@ -1202,23 +1054,11 @@
     <div class="header-top">
       <div class="brand-title">
         <span class="brand-badge">KT AI 코디니</span>
-        <h1 class="app-title-text">
-          <span>IOT AI 반려봇 조립 따라하기</span>
-        </h1>
-      </div>
-      <div class="header-actions">
-        <button class="action-btn" id="btn-toggle-list" title="전체 39단계 목록 보기">
-          <span>📋</span>
-          <span>전체 목록</span>
-        </button>
-        <button class="action-btn" id="btn-reset" title="조립 진행 상태 초기화">
-          <span>🔄</span>
-          <span>초기화</span>
-        </button>
+        <h1 class="app-title-text">IOT AI 반려봇 조립 따라하기</h1>
       </div>
     </div>
 
-    <!-- TABS BAR -->
+    <!-- TABS BAR (WITHOUT COUNT BADGES) -->
     <nav class="tabs-bar" id="tabs-bar">
       <button class="tab-btn prep active" data-tab="prep">
         <span>📦</span>
@@ -1227,53 +1067,53 @@
       <button class="tab-btn" data-tab="body" data-start="1">
         <span>1~16</span>
         <span>몸통</span>
-        <span class="tab-badge" id="badge-body">0/16</span>
       </button>
       <button class="tab-btn" data-tab="head" data-start="17">
         <span>17~24</span>
         <span>머리</span>
-        <span class="tab-badge" id="badge-head">0/8</span>
       </button>
       <button class="tab-btn" data-tab="connect_legs" data-start="25">
         <span>25~28</span>
         <span>연결·다리</span>
-        <span class="tab-badge" id="badge-connect_legs">0/4</span>
       </button>
       <button class="tab-btn" data-tab="attach_paws" data-start="29">
         <span>29~36</span>
         <span>다리 결합·뒷발</span>
-        <span class="tab-badge" id="badge-attach_paws">0/8</span>
       </button>
       <button class="tab-btn" data-tab="tail_finish" data-start="37">
         <span>37~39</span>
         <span>꼬리·완성</span>
-        <span class="tab-badge" id="badge-tail_finish">0/3</span>
       </button>
-      <button class="tab-btn" data-tab="finish">
+      <button class="tab-btn finish" data-tab="finish">
         <span>🎉</span>
         <span>완성 안내</span>
       </button>
     </nav>
-
-    <!-- OVERALL PROGRESS STRIP -->
-    <div class="progress-strip">
-      <div class="progress-bar-container">
-        <div class="progress-bar-fill" id="progress-bar-fill"></div>
-      </div>
-      <div class="progress-label">
-        <span id="progress-text">0 / 39단계 완료</span>
-        (<span class="progress-pct" id="progress-pct">0%</span>)
-      </div>
-    </div>
   </header>
 
   <!-- 2. MAIN APP CONTENT -->
   <main class="app-main">
 
-    <!-- VIEW A: STEP ASSEMBLY VIEW (1 ~ 39) -->
+    <!-- VIEW A: STEP ASSEMBLY VIEW (STACKED: DRAWING ON TOP, DESCRIPTION BELOW) -->
     <div class="step-view" id="step-view">
-      <!-- Left: Step Drawing Card -->
-      <div class="step-image-col">
+
+      <!-- Step Jump Return Notification Banner -->
+      <div class="jump-return-banner" id="jump-return-banner">
+        <div class="jump-return-msg">
+          <span>📍</span>
+          <span id="jump-return-text">이전 단계로 바로 돌아가기</span>
+        </div>
+        <div class="jump-return-actions">
+          <button type="button" class="jump-return-btn" id="btn-jump-return" onclick="returnToPreviousJump()">
+            <span>↩</span>
+            <span>돌아가기</span>
+          </button>
+          <button type="button" class="jump-return-close" onclick="hideReturnBanner()" title="닫기">✕</button>
+        </div>
+      </div>
+
+      <!-- Top: Drawing Area Card -->
+      <div class="step-image-card">
         <div class="step-image-header">
           <div class="step-image-title">
             <span>🔍</span>
@@ -1287,16 +1127,12 @@
         </div>
       </div>
 
-      <!-- Right: Step Instructions Card -->
-      <div class="step-info-col">
+      <!-- Bottom: Assembly Description Card -->
+      <div class="step-info-card">
         <div class="step-info-top">
           <div class="section-pill" id="step-section-pill">
             <span>🏷️</span>
             <span id="step-section-name">몸통 만들기</span>
-          </div>
-          <div class="step-status-pill pending" id="step-status-pill">
-            <span id="status-icon">⏳</span>
-            <span id="status-text">진행 중</span>
           </div>
         </div>
 
@@ -1314,12 +1150,12 @@
           </div>
         </div>
 
-        <!-- Detail Instructions ①, ②... -->
+        <!-- Detail Instructions ①, ②... (with auto-linked step references) -->
         <div class="instructions-list" id="step-inst-list">
           <!-- Populated by JS -->
         </div>
 
-        <!-- Educational tip -->
+        <!-- Quick Tips Box -->
         <div class="tips-box">
           <span>💡</span>
           <span>부품의 홀(구멍) 위치와 리벳 연결 방향을 그림과 정확하게 맞추어 결합하세요!</span>
@@ -1327,39 +1163,39 @@
       </div>
     </div>
 
-    <!-- VIEW B: PREPARATION CHECKLIST VIEW -->
+    <!-- VIEW B: PREPARATION VIEW (CLEAN PARTS REFERENCE) -->
     <div class="prep-view" id="prep-view">
       <div class="prep-container">
         <div class="prep-banner">
           <div class="prep-banner-title">
-            <h2>📦 AI 키트 구성 부품 알아보기 & 준비물 체크</h2>
-            <p>조립을 시작하기 전, 부품 상자에서 부품을 꺼내 수량과 종류를 하나씩 체크해보세요!</p>
+            <h2>📦 AI 키트 구성 부품 알아보기</h2>
+            <p>조립을 시작하기 전, 부품 상자에서 부품 종류와 수량을 확인해보세요!</p>
           </div>
-          <div class="prep-banner-actions">
-            <button class="action-btn" id="btn-check-all-prep">전체 선택</button>
-            <button class="action-btn primary" id="btn-start-assembly">조립 1단계 시작하기 ▶</button>
-          </div>
+          <button class="prep-banner-btn" id="btn-start-assembly">
+            <span>조립 1단계 시작하기</span>
+            <span>▶</span>
+          </button>
         </div>
 
         <div class="prep-content-grid">
-          <!-- Overview Image -->
+          <!-- Overview Image Card -->
           <div class="prep-image-card">
             <div class="prep-image-card-header">
               <span>🖼️ 부품 배치 전체 사진 (클릭 시 확대)</span>
-              <span class="prep-stat-badge">부품표 1장</span>
+              <span style="font-size: 12.5px; font-weight: 700; color: #64748B;">전체 부품표</span>
             </div>
             <div class="prep-image-wrap" id="prep-img-wrap">
               <img src="images/parts_overview.png" alt="AI키트 구성 알아보기 전체 부품표">
             </div>
           </div>
 
-          <!-- Checklist -->
-          <div class="prep-checklist-card">
-            <div class="prep-checklist-header">
-              <span style="font-weight: 800; font-size: 15px;">✅ 부품 수량 체크리스트 (총 25종)</span>
-              <span class="prep-stat-badge" id="prep-checked-count">0 / 25 준비 완료</span>
+          <!-- Parts Reference Card -->
+          <div class="prep-parts-card">
+            <div class="prep-parts-header">
+              <div class="prep-parts-title">📋 부품 수량 안내</div>
+              <div class="prep-parts-count-badge">총 25종 구성</div>
             </div>
-            <div class="checklist-items-scroll" id="prep-checklist-items">
+            <div class="prep-parts-grid" id="prep-parts-grid">
               <!-- Populated by JS -->
             </div>
           </div>
@@ -1440,46 +1276,23 @@
 
   <!-- 3. FIXED BOTTOM NAVIGATION BAR -->
   <footer class="app-footer">
-    <div class="footer-left">
-      <button class="nav-btn" id="btn-prev" title="이전 단계 (단축키: ←)">
-        <span>◀</span>
-        <span>이전 단계</span>
-      </button>
-      <div class="step-counter-pill">
-        <span id="footer-step-num">Step 01</span>
-        <span>/ 39</span>
-      </div>
+    <button class="nav-btn" id="btn-prev" title="이전 단계 (단축키: ←)">
+      <span>◀</span>
+      <span>이전 단계</span>
+    </button>
+
+    <div class="step-counter-pill" id="step-counter-pill">
+      <span class="cur-num" id="footer-step-num">Step 01</span>
+      <span id="footer-step-total">/ 39</span>
     </div>
 
-    <div class="footer-center">
-      <button class="check-step-btn" id="btn-check-step" title="이 단계 완료 체크 (단축키: 스페이스바)">
-        <span id="btn-check-icon">⬜</span>
-        <span id="btn-check-label">이 단계 완료</span>
-      </button>
-    </div>
-
-    <div class="footer-right">
-      <button class="nav-btn primary" id="btn-next" title="다음 단계 (단축키: →)">
-        <span>다음 단계</span>
-        <span>▶</span>
-      </button>
-    </div>
+    <button class="nav-btn primary" id="btn-next" title="다음 단계 (단축키: →)">
+      <span>다음 단계</span>
+      <span>▶</span>
+    </button>
   </footer>
 
-  <!-- 4. ALL STEPS MODAL (39 STEPS GRID) -->
-  <div class="modal-overlay" id="list-modal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div class="modal-title">📋 전체 39단계 조립 목록 바로가기</div>
-        <button class="modal-close-btn" id="btn-close-modal">✕</button>
-      </div>
-      <div class="modal-body" id="modal-steps-grid">
-        <!-- Injected by JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. IMAGE LIGHTBOX MODAL -->
+  <!-- 4. IMAGE LIGHTBOX MODAL -->
   <div class="lightbox-overlay" id="lightbox">
     <img src="" alt="도면 확대" class="lightbox-img" id="lightbox-img">
   </div>
@@ -1489,26 +1302,26 @@
        DATA DEFINITION
        ========================================================= */
     const partsList = [
-      { name: "리벳", count: "36개", category: "고정" },
+      { name: "리벳", count: "36개", category: "고정 부품" },
       { name: "27프레임", count: "3개", category: "프레임" },
       { name: "17프레임", count: "2개", category: "프레임" },
       { name: "15프레임", count: "4개", category: "프레임" },
       { name: "눈 (Eye)", count: "2개", category: "액세서리" },
-      { name: "짧은 축", count: "6개", category: "축" },
-      { name: "부시 (Bush)", count: "4개", category: "고정" },
+      { name: "짧은 축", count: "6개", category: "축 부품" },
+      { name: "부시 (Bush)", count: "4개", category: "고정 부품" },
       { name: "19프레임", count: "2개", category: "프레임" },
       { name: "29프레임", count: "3개", category: "프레임" },
       { name: "35프레임", count: "4개", category: "프레임" },
-      { name: "작은 기어", count: "2개", category: "기어" },
-      { name: "큰 기어", count: "2개", category: "기어" },
-      { name: "2단블럭", count: "9개", category: "블록" },
-      { name: "3단블럭", count: "10개", category: "블록" },
+      { name: "작은 기어", count: "2개", category: "기어 부품" },
+      { name: "큰 기어", count: "2개", category: "기어 부품" },
+      { name: "2단블럭", count: "9개", category: "결합 블록" },
+      { name: "3단블럭", count: "10개", category: "결합 블록" },
       { name: "90도 프레임", count: "2개", category: "프레임" },
       { name: "1열 브라켓", count: "4개", category: "브라켓" },
-      { name: "모터 (DC)", count: "2개", category: "모터" },
+      { name: "모터 (DC)", count: "2개", category: "구동 모터" },
       { name: "AI보드 (KT)", count: "1개", category: "메인보드" },
       { name: "3P 케이블", count: "2개", category: "케이블" },
-      { name: "IR센서, LED센서", count: "각 1개", category: "센서" },
+      { name: "IR센서, LED센서", count: "각 1개", category: "전자 센서" },
       { name: "315프레임", count: "2개", category: "프레임" },
       { name: "25프레임", count: "4개", category: "프레임" },
       { name: "59프레임", count: "2개", category: "프레임" },
@@ -1816,26 +1629,16 @@
        ========================================================= */
     let currentStep = 1; // 1 to 39
     let currentView = 'prep'; // 'prep', 'step', 'finish'
-    let completedSteps = new Set();
-    let prepCheckedItems = new Set();
+    let returnStack = []; // History stack for step reference links
 
-    // Load from LocalStorage
+    // Restore last step from localStorage
     try {
-      const savedSteps = localStorage.getItem('dog_robot_completed_steps');
-      if (savedSteps) {
-        completedSteps = new Set(JSON.parse(savedSteps));
-      }
-      const savedPrep = localStorage.getItem('dog_robot_prep_checked');
-      if (savedPrep) {
-        prepCheckedItems = new Set(JSON.parse(savedPrep));
-      }
       const savedStep = localStorage.getItem('dog_robot_current_step');
       if (savedStep) {
-        currentStep = parseInt(savedStep, 10) || 1;
+        const s = parseInt(savedStep, 10);
+        if (s >= 1 && s <= 39) currentStep = s;
       }
-    } catch (e) {
-      console.warn("LocalStorage access failed:", e);
-    }
+    } catch (e) {}
 
     /* =========================================================
        DOM ELEMENTS
@@ -1853,55 +1656,130 @@
     const stepCautionBox = document.getElementById('step-caution-box');
     const stepCautionText = document.getElementById('step-caution-text');
     const stepInstList = document.getElementById('step-inst-list');
-    const stepStatusPill = document.getElementById('step-status-pill');
-    const statusIcon = document.getElementById('status-icon');
-    const statusText = document.getElementById('status-text');
 
     const btnPrev = document.getElementById('btn-prev');
     const btnNext = document.getElementById('btn-next');
-    const btnCheckStep = document.getElementById('btn-check-step');
-    const btnCheckIcon = document.getElementById('btn-check-icon');
-    const btnCheckLabel = document.getElementById('btn-check-label');
     const footerStepNum = document.getElementById('footer-step-num');
-
-    const progressBarFill = document.getElementById('progress-bar-fill');
-    const progressText = document.getElementById('progress-text');
-    const progressPct = document.getElementById('progress-pct');
+    const footerStepTotal = document.getElementById('footer-step-total');
+    const stepCounterPill = document.getElementById('step-counter-pill');
 
     const tabsBar = document.getElementById('tabs-bar');
-    const listModal = document.getElementById('list-modal');
-    const modalStepsGrid = document.getElementById('modal-steps-grid');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
+
+    const jumpReturnBanner = document.getElementById('jump-return-banner');
+    const jumpReturnText = document.getElementById('jump-return-text');
+
+    /* =========================================================
+       STEP REFERENCE LINKIFIER
+       Converts expressions like '5번 단계', '10번 단계까지', '17번에서',
+       '22번의', '37번에서' etc. into clickable interactive buttons
+       ========================================================= */
+    function linkifyStepReferences(text, originStep) {
+      if (!text) return '';
+
+      // Pattern:
+      // (?<!\d) : not preceded by another digit
+      // ([1-3]?[0-9]) : captures 1-39
+      // \s* : optional spaces
+      // (번\s*단계|단계|번) : step keyword
+      // (까지|에서|의|에|을|은|이|으로|로)? : optional Korean postpositions
+      // (?![0-9가-힣A-Za-z]) : not followed by alphanumeric or Korean (prevents matching '17프레임', '번째', etc.)
+      const regex = /(?<!\d)([1-3]?[0-9])\s*(번\s*단계|단계|번)(까지|에서|의|에|을|은|이|으로|로)?(?![0-9가-힣A-Za-z])/g;
+
+      return text.replace(regex, (fullMatch, stepStr) => {
+        const targetStep = parseInt(stepStr, 10);
+        if (targetStep >= 1 && targetStep <= 39) {
+          return `<button type="button" class="step-ref-link" onclick="handleStepLinkClick(${targetStep}, event)" title="${targetStep}번 단계로 바로 이동">
+            <span class="ref-icon">📍</span>
+            <span class="ref-text">${fullMatch}</span>
+            <span class="ref-arrow">↗</span>
+          </button>`;
+        }
+        return fullMatch;
+      });
+    }
+
+    /* Jump link handler with history push */
+    function handleStepLinkClick(targetStep, event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      if (targetStep === currentStep) return;
+
+      const fromStep = currentStep;
+      returnStack.push(fromStep);
+
+      // Push history state so browser Back button works
+      history.pushState({ step: targetStep, from: fromStep }, '', '#step' + targetStep);
+
+      goToStep(targetStep, false);
+      showReturnBanner(fromStep);
+    }
+
+    function showReturnBanner(fromStep) {
+      if (jumpReturnBanner && jumpReturnText) {
+        jumpReturnText.innerText = `이전 확인 위치 [${fromStep}번 단계]로 바로 돌아가기`;
+        jumpReturnBanner.classList.add('active');
+      }
+    }
+
+    function hideReturnBanner() {
+      if (jumpReturnBanner) {
+        jumpReturnBanner.classList.remove('active');
+      }
+    }
+
+    function returnToPreviousJump() {
+      if (returnStack.length > 0) {
+        const target = returnStack.pop();
+        history.pushState({ step: target }, '', '#step' + target);
+        goToStep(target, false);
+        if (returnStack.length > 0) {
+          showReturnBanner(returnStack[returnStack.length - 1]);
+        } else {
+          hideReturnBanner();
+        }
+      }
+    }
 
     /* =========================================================
        INITIALIZATION
        ========================================================= */
     function init() {
-      renderPrepChecklist();
-      renderModalGrid();
-      updateProgress();
-      updateTabBadges();
+      renderPrepPartsGrid();
 
-      // Check URL hash or start with prep
+      // Check URL hash
       if (window.location.hash.startsWith('#step')) {
         const s = parseInt(window.location.hash.replace('#step', ''), 10);
         if (s >= 1 && s <= 39) {
-          goToStep(s);
+          goToStep(s, false);
           return;
         }
+      } else if (window.location.hash === '#finish') {
+        switchView('finish', false);
+        return;
       }
-      switchView('prep');
+      switchView('prep', false);
     }
 
     /* =========================================================
        VIEW SWITCHER
        ========================================================= */
-    function switchView(viewName) {
+    function switchView(viewName, updateHash = true) {
       currentView = viewName;
       stepView.style.display = (viewName === 'step') ? 'flex' : 'none';
       prepView.classList.toggle('active', viewName === 'prep');
       finishView.classList.toggle('active', viewName === 'finish');
+
+      if (updateHash) {
+        if (viewName === 'prep') {
+          history.pushState({ view: 'prep' }, '', '#prep');
+        } else if (viewName === 'finish') {
+          history.pushState({ view: 'finish' }, '', '#finish');
+        }
+      }
 
       // Update tabs active state
       document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1922,19 +1800,21 @@
         btnPrev.disabled = true;
         btnNext.disabled = false;
         btnNext.innerHTML = '<span>조립 시작 ▶</span>';
-        btnCheckStep.style.display = 'none';
-        footerStepNum.innerText = '준비 단계';
+        footerStepNum.innerText = '준비';
+        footerStepTotal.innerText = '단계';
+        hideReturnBanner();
       } else if (viewName === 'finish') {
         btnPrev.disabled = false;
         btnNext.disabled = true;
         btnNext.innerHTML = '<span>완료됨 🎉</span>';
-        btnCheckStep.style.display = 'none';
-        footerStepNum.innerText = '최종 완성';
+        footerStepNum.innerText = '최종';
+        footerStepTotal.innerText = '완성';
+        hideReturnBanner();
         triggerConfetti();
       } else {
-        btnCheckStep.style.display = 'inline-flex';
         btnNext.innerHTML = '<span>다음 단계</span><span>▶</span>';
-        renderStep(currentStep);
+        footerStepTotal.innerText = '/ 39';
+        renderStep(currentStep, updateHash);
       }
     }
 
@@ -1946,10 +1826,14 @@
     /* =========================================================
        STEP RENDERING
        ========================================================= */
-    function renderStep(stepNum) {
+    function renderStep(stepNum, updateHash = true) {
       currentStep = stepNum;
-      window.location.hash = `#step${stepNum}`;
-      localStorage.setItem('dog_robot_current_step', stepNum);
+      if (updateHash) {
+        window.location.hash = `#step${stepNum}`;
+      }
+      try {
+        localStorage.setItem('dog_robot_current_step', stepNum);
+      } catch (e) {}
 
       const data = stepsData[stepNum - 1];
       if (!data) return;
@@ -1959,49 +1843,32 @@
       stepLargeNum.innerText = padNum;
       stepHeadingText.innerText = `${data.section} (${stepNum}단계)`;
       stepSectionName.innerText = data.section;
-      stepImgTitle.innerText = `${stepNum}번 조립 도면`;
+      stepImgTitle.innerText = `${stepNum}번 조립 상세 도면`;
       stepImg.src = data.image;
 
-      // Status Pill
-      const isDone = completedSteps.has(stepNum);
-      if (isDone) {
-        stepStatusPill.className = 'step-status-pill done';
-        statusIcon.innerText = '✓';
-        statusText.innerText = '완료됨';
-        btnCheckStep.className = 'check-step-btn completed';
-        btnCheckIcon.innerText = '✓';
-        btnCheckLabel.innerText = '완료 완료됨 (클릭 시 취소)';
-      } else {
-        stepStatusPill.className = 'step-status-pill pending';
-        statusIcon.innerText = '⏳';
-        statusText.innerText = '진행 중';
-        btnCheckStep.className = 'check-step-btn';
-        btnCheckIcon.innerText = '⬜';
-        btnCheckLabel.innerText = '이 단계 완료 체크';
-      }
-
-      // Caution / Highlight
+      // Caution / Highlight with auto-linked step numbers
       if (data.caution) {
         stepCautionBox.style.display = 'flex';
-        stepCautionText.innerText = data.caution;
+        stepCautionText.innerHTML = linkifyStepReferences(data.caution, stepNum);
       } else {
         stepCautionBox.style.display = 'none';
       }
 
-      // Instructions List
+      // Instructions List with auto-linked step numbers
       stepInstList.innerHTML = '';
       data.substeps.forEach((text, idx) => {
         const item = document.createElement('div');
         item.className = 'inst-item';
         item.innerHTML = `
           <div class="inst-badge">${idx + 1}</div>
-          <div class="inst-text">${text}</div>
+          <div class="inst-text">${linkifyStepReferences(text, stepNum)}</div>
         `;
         stepInstList.appendChild(item);
       });
 
       // Update Navigation Buttons
       btnPrev.disabled = (stepNum === 1);
+      btnNext.disabled = false;
       footerStepNum.innerText = `Step ${padNum}`;
 
       // Update active tab button highlight
@@ -2009,142 +1876,37 @@
         btn.classList.toggle('active', btn.dataset.tab === data.tab);
       });
 
-      // Scroll instruction card to top
-      document.querySelector('.step-info-col').scrollTop = 0;
+      // Scroll view to top
+      stepView.scrollTop = 0;
     }
 
-    function goToStep(stepNum) {
+    function goToStep(stepNum, updateHash = true) {
       if (stepNum < 1) stepNum = 1;
       if (stepNum > 39) {
-        switchView('finish');
+        switchView('finish', updateHash);
         return;
       }
-      switchView('step');
-      renderStep(stepNum);
+      switchView('step', false);
+      renderStep(stepNum, updateHash);
     }
 
     /* =========================================================
-       TOGGLE COMPLETION & SOUND SYNTHESIS
+       PREPARATION VIEW: CLEAN PARTS REFERENCE
        ========================================================= */
-    function toggleStepCompletion(stepNum) {
-      if (completedSteps.has(stepNum)) {
-        completedSteps.delete(stepNum);
-      } else {
-        completedSteps.add(stepNum);
-        playSuccessTone();
-      }
-      try {
-        localStorage.setItem('dog_robot_completed_steps', JSON.stringify([...completedSteps]));
-      } catch (e) {}
-
-      updateProgress();
-      updateTabBadges();
-      renderStep(stepNum);
-      renderModalGrid();
-    }
-
-    function playSuccessTone() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
-        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15); // A5
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.25);
-      } catch (e) {}
-    }
-
-    /* =========================================================
-       PROGRESS CALCULATION
-       ========================================================= */
-    function updateProgress() {
-      const count = completedSteps.size;
-      const pct = Math.round((count / 39) * 100);
-      progressBarFill.style.width = `${pct}%`;
-      progressText.innerText = `${count} / 39단계 완료`;
-      progressPct.innerText = `${pct}%`;
-    }
-
-    function updateTabBadges() {
-      const tabCounts = { body: 0, head: 0, connect_legs: 0, attach_paws: 0, tail_finish: 0 };
-      completedSteps.forEach(s => {
-        const d = stepsData[s - 1];
-        if (d && tabCounts[d.tab] !== undefined) {
-          tabCounts[d.tab]++;
-        }
-      });
-      document.getElementById('badge-body').innerText = `${tabCounts.body}/16`;
-      document.getElementById('badge-head').innerText = `${tabCounts.head}/8`;
-      document.getElementById('badge-connect_legs').innerText = `${tabCounts.connect_legs}/4`;
-      document.getElementById('badge-attach_paws').innerText = `${tabCounts.attach_paws}/8`;
-      document.getElementById('badge-tail_finish').innerText = `${tabCounts.tail_finish}/3`;
-    }
-
-    /* =========================================================
-       PREPARATION CHECKLIST RENDERING
-       ========================================================= */
-    function renderPrepChecklist() {
-      const container = document.getElementById('prep-checklist-items');
+    function renderPrepPartsGrid() {
+      const container = document.getElementById('prep-parts-grid');
       container.innerHTML = '';
-      partsList.forEach((item, index) => {
+      partsList.forEach((item) => {
         const div = document.createElement('div');
-        const isChecked = prepCheckedItems.has(index);
-        div.className = `check-item ${isChecked ? 'checked' : ''}`;
+        div.className = 'part-item-card';
         div.innerHTML = `
-          <input type="checkbox" id="prep-${index}" ${isChecked ? 'checked' : ''}>
-          <label class="check-item-label" for="prep-${index}">${item.name}</label>
-          <span class="check-item-count">${item.count}</span>
+          <div class="part-name-tag">
+            <span>•</span>
+            <span>${item.name}</span>
+          </div>
+          <span class="part-count-tag">${item.count}</span>
         `;
-        div.addEventListener('click', (e) => {
-          if (e.target.tagName !== 'INPUT') {
-            const cb = div.querySelector('input');
-            cb.checked = !cb.checked;
-          }
-          const cb = div.querySelector('input');
-          if (cb.checked) {
-            prepCheckedItems.add(index);
-            div.classList.add('checked');
-          } else {
-            prepCheckedItems.delete(index);
-            div.classList.remove('checked');
-          }
-          localStorage.setItem('dog_robot_prep_checked', JSON.stringify([...prepCheckedItems]));
-          updatePrepCountBadge();
-        });
         container.appendChild(div);
-      });
-      updatePrepCountBadge();
-    }
-
-    function updatePrepCountBadge() {
-      document.getElementById('prep-checked-count').innerText = `${prepCheckedItems.size} / ${partsList.length} 준비 완료`;
-    }
-
-    /* =========================================================
-       MODAL: ALL 39 STEPS GRID
-       ========================================================= */
-    function renderModalGrid() {
-      modalStepsGrid.innerHTML = '';
-      stepsData.forEach(d => {
-        const isDone = completedSteps.has(d.step);
-        const isActive = (currentView === 'step' && currentStep === d.step);
-        const card = document.createElement('div');
-        card.className = `grid-step-card ${isDone ? 'done' : ''} ${isActive ? 'active' : ''}`;
-        card.innerHTML = `
-          <img src="${d.image}" alt="Step ${d.step}" class="grid-thumb" loading="lazy">
-          <div class="grid-label">Step ${String(d.step).padStart(2, '0')}</div>
-        `;
-        card.addEventListener('click', () => {
-          listModal.classList.remove('active');
-          goToStep(d.step);
-        });
-        modalStepsGrid.appendChild(card);
       });
     }
 
@@ -2174,12 +1936,13 @@
     });
 
     /* =========================================================
-       EVENT LISTENERS
+       EVENT LISTENERS & BROWSER NAVIGATION
        ========================================================= */
     // Tab Clicks
     tabsBar.addEventListener('click', (e) => {
       const btn = e.target.closest('.tab-btn');
       if (!btn) return;
+      hideReturnBanner();
       const tab = btn.dataset.tab;
       if (tab === 'prep') {
         switchView('prep');
@@ -2193,6 +1956,7 @@
 
     // Prev / Next Navigation
     btnPrev.addEventListener('click', () => {
+      hideReturnBanner();
       if (currentView === 'finish') {
         goToStep(39);
       } else if (currentView === 'step') {
@@ -2205,6 +1969,7 @@
     });
 
     btnNext.addEventListener('click', () => {
+      hideReturnBanner();
       if (currentView === 'prep') {
         goToStep(1);
       } else if (currentView === 'step') {
@@ -2216,77 +1981,41 @@
       }
     });
 
-    // Check Step Complete
-    btnCheckStep.addEventListener('click', () => {
-      if (currentView === 'step') {
-        toggleStepCompletion(currentStep);
-      }
-    });
-
-    // Prep View Actions
+    // Prep View Start Button
     document.getElementById('btn-start-assembly').addEventListener('click', () => {
+      hideReturnBanner();
       goToStep(1);
     });
 
-    document.getElementById('btn-check-all-prep').addEventListener('click', () => {
-      const allChecked = (prepCheckedItems.size === partsList.length);
-      if (allChecked) {
-        prepCheckedItems.clear();
-      } else {
-        partsList.forEach((_, i) => prepCheckedItems.add(i));
+    // Browser History Support (Back / Forward navigation)
+    window.addEventListener('popstate', (e) => {
+      if (window.location.hash.startsWith('#step')) {
+        const s = parseInt(window.location.hash.replace('#step', ''), 10);
+        if (s >= 1 && s <= 39) {
+          goToStep(s, false);
+          return;
+        }
+      } else if (window.location.hash === '#prep') {
+        switchView('prep', false);
+        return;
+      } else if (window.location.hash === '#finish') {
+        switchView('finish', false);
+        return;
       }
-      localStorage.setItem('dog_robot_prep_checked', JSON.stringify([...prepCheckedItems]));
-      renderPrepChecklist();
-    });
-
-    // Modal List View
-    document.getElementById('btn-toggle-list').addEventListener('click', () => {
-      renderModalGrid();
-      listModal.classList.add('active');
-    });
-    document.getElementById('btn-close-modal').addEventListener('click', () => {
-      listModal.classList.remove('active');
-    });
-    listModal.addEventListener('click', (e) => {
-      if (e.target === listModal) {
-        listModal.classList.remove('active');
-      }
-    });
-
-    // Reset All Progress
-    document.getElementById('btn-reset').addEventListener('click', () => {
-      if (confirm("조립 및 준비물 체크 진행률을 모두 초기화할까요?")) {
-        completedSteps.clear();
-        prepCheckedItems.clear();
-        localStorage.removeItem('dog_robot_completed_steps');
-        localStorage.removeItem('dog_robot_prep_checked');
-        localStorage.removeItem('dog_robot_current_step');
-        updateProgress();
-        updateTabBadges();
-        renderPrepChecklist();
-        renderModalGrid();
-        goToStep(1);
-      }
+      switchView('prep', false);
     });
 
     // Keyboard Shortcuts (Chromebook & Desktop)
     window.addEventListener('keydown', (e) => {
-      if (e.target.tagName === 'INPUT') return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
       if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
         e.preventDefault();
         btnPrev.click();
       } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
         e.preventDefault();
         btnNext.click();
-      } else if (e.key === ' ' || e.key === 'Enter') {
-        if (currentView === 'step') {
-          e.preventDefault();
-          btnCheckStep.click();
-        }
       } else if (e.key === 'Escape') {
-        if (listModal.classList.contains('active')) {
-          listModal.classList.remove('active');
-        } else if (lightbox.classList.contains('active')) {
+        if (lightbox.classList.contains('active')) {
           lightbox.classList.remove('active');
         }
       }
