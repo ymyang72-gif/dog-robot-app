@@ -989,24 +989,165 @@
     .lightbox-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      z-index: 120;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 10000;
       display: none;
       align-items: center;
       justify-content: center;
-      cursor: zoom-out;
-      padding: 20px;
+      padding: 0;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
     .lightbox-overlay.active {
       display: flex;
     }
 
+    /* 닫기(X) 버튼: 상단 오른쪽, 최소 44x44px 이상 터치 영역 */
+    .lightbox-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 48px;
+      height: 48px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      background: rgba(30, 41, 59, 0.85);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10010;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      touch-action: manipulation;
+    }
+    .lightbox-close-btn:hover,
+    .lightbox-close-btn:focus-visible {
+      background: #ef4444;
+      border-color: rgba(255, 255, 255, 0.9);
+      transform: scale(1.08);
+      outline: none;
+    }
+    .lightbox-close-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* 하단 툴바: +, -, 100% 리셋 */
+    .lightbox-toolbar {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      z-index: 10010;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .lightbox-tool-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: #f8fafc;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s, color 0.15s;
+      font-size: 15px;
+      font-weight: 700;
+      touch-action: manipulation;
+    }
+    .lightbox-tool-btn:hover,
+    .lightbox-tool-btn:focus-visible {
+      background: rgba(255, 255, 255, 0.18);
+      color: #38bdf8;
+      outline: none;
+    }
+    .lightbox-tool-btn:active {
+      transform: scale(0.92);
+    }
+    .lightbox-tool-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .lightbox-tool-btn.zoom-level-btn {
+      width: auto;
+      padding: 0 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 크롬북/모바일 안내 힌트 */
+    .lightbox-hint {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(15, 23, 42, 0.7);
+      padding: 5px 14px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 10005;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      white-space: nowrap;
+    }
+
+    /* 이미지 컨테이너 (팬/줌 제어) */
+    .lightbox-content-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+      cursor: zoom-in;
+    }
+    .lightbox-content-wrap.zoomed {
+      cursor: grab;
+    }
+    .lightbox-content-wrap.grabbing {
+      cursor: grabbing;
+    }
+
     .lightbox-img {
-      max-width: 95vw;
-      max-height: 92vh;
+      max-width: 92vw;
+      max-height: 85vh;
       object-fit: contain;
       border-radius: 8px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+      transform-origin: center center;
+      transition: transform 0.15s ease-out;
+      pointer-events: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .lightbox-img.no-transition {
+      transition: none;
     }
 
     /* Confetti Canvas */
@@ -1369,8 +1510,42 @@
   </footer>
 
   <!-- 4. IMAGE LIGHTBOX MODAL -->
-  <div class="lightbox-overlay" id="lightbox">
-    <img src="" alt="도면 확대" class="lightbox-img" id="lightbox-img">
+  <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="도면 이미지 확대 팝업">
+    <!-- 닫기(X) 버튼: 상단 오른쪽, 최소 44x44px 이상 터치 영역 -->
+    <button type="button" class="lightbox-close-btn" id="lightbox-close-btn" aria-label="닫기" title="닫기 (ESC)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- 크롬북/모바일 도움말 힌트 -->
+    <div class="lightbox-hint">
+      <span>🔍 휠·핀치·더블탭 확대 / 드래그 이동</span>
+    </div>
+
+    <!-- 이미지 래퍼 (드래그 및 핀치 줌 대상) -->
+    <div class="lightbox-content-wrap" id="lightbox-content-wrap">
+      <img src="" alt="도면 확대" class="lightbox-img" id="lightbox-img" draggable="false">
+    </div>
+
+    <!-- 하단 확대/축소/초기화 툴바 -->
+    <div class="lightbox-toolbar" id="lightbox-toolbar" role="toolbar" aria-label="이미지 확대 축소 도구">
+      <button type="button" class="lightbox-tool-btn" id="lightbox-zoom-out" aria-label="축소" title="축소 (-)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+      <button type="button" class="lightbox-tool-btn zoom-level-btn" id="lightbox-zoom-reset" aria-label="원래 크기 초기화" title="100% 원래 크기로 초기화">
+        <span id="lightbox-zoom-text">100%</span>
+      </button>
+      <button type="button" class="lightbox-tool-btn" id="lightbox-zoom-in" aria-label="확대" title="확대 (+)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+    </div>
   </div>
 
   <script>
@@ -1987,15 +2162,281 @@
     }
 
     /* =========================================================
-       LIGHTBOX VIEWER
+       ENHANCED LIGHTBOX VIEWER
+       (확대 팝업, 44px+ 닫기 버튼, + / - / 100% 줌 툴바, 핀치 줌, 패닝, 배경 스크롤 락)
        ========================================================= */
+    const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+    const lightboxContentWrap = document.getElementById('lightbox-content-wrap');
+    const lightboxToolbar = document.getElementById('lightbox-toolbar');
+    const lightboxZoomIn = document.getElementById('lightbox-zoom-in');
+    const lightboxZoomOut = document.getElementById('lightbox-zoom-out');
+    const lightboxZoomReset = document.getElementById('lightbox-zoom-reset');
+    const lightboxZoomText = document.getElementById('lightbox-zoom-text');
+
+    let zoomScale = 1;
+    let panX = 0;
+    let panY = 0;
+    const MIN_SCALE = 1;
+    const MAX_SCALE = 3.5;
+    const ZOOM_STEP = 0.5;
+
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let initialPanX = 0;
+    let initialPanY = 0;
+    let hasMoved = false;
+
+    let initialPinchDistance = null;
+    let initialPinchScale = 1;
+    let lastTapTime = 0;
+
+    let savedBodyOverflow = '';
+    let savedHtmlOverflow = '';
+
+    function clampPan() {
+      if (zoomScale <= 1) {
+        panX = 0;
+        panY = 0;
+        return;
+      }
+      const maxPanX = Math.max(0, (window.innerWidth * (zoomScale - 1)) / 2 + 80);
+      const maxPanY = Math.max(0, (window.innerHeight * (zoomScale - 1)) / 2 + 80);
+      panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+      panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+    }
+
+    function updateTransform(smooth = true) {
+      if (smooth) {
+        lightboxImg.classList.remove('no-transition');
+      } else {
+        lightboxImg.classList.add('no-transition');
+      }
+
+      lightboxImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+      if (lightboxZoomText) {
+        lightboxZoomText.textContent = `${Math.round(zoomScale * 100)}%`;
+      }
+
+      if (lightboxZoomOut) lightboxZoomOut.disabled = (zoomScale <= MIN_SCALE);
+      if (lightboxZoomIn) lightboxZoomIn.disabled = (zoomScale >= MAX_SCALE);
+
+      if (lightboxContentWrap) {
+        if (zoomScale > 1) {
+          lightboxContentWrap.classList.add('zoomed');
+        } else {
+          lightboxContentWrap.classList.remove('zoomed');
+        }
+      }
+    }
+
+    function setZoom(newScale, smooth = true) {
+      newScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, Math.round(newScale * 10) / 10));
+      if (newScale === 1) {
+        panX = 0;
+        panY = 0;
+      }
+      zoomScale = newScale;
+      clampPan();
+      updateTransform(smooth);
+    }
+
     function openLightbox(src) {
       lightboxImg.src = src;
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      updateTransform(false);
+
+      // 뒤쪽 조립 안내 페이지 스크롤 및 화면 틀어짐 방지 (Body scroll lock)
+      savedBodyOverflow = document.body.style.overflow;
+      savedHtmlOverflow = document.documentElement.style.overflow;
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+
       lightbox.classList.add('active');
     }
-    lightbox.addEventListener('click', () => {
+
+    function closeLightbox() {
       lightbox.classList.remove('active');
+
+      // 뒤쪽 조립 안내 페이지 스크롤 원복
+      document.body.style.overflow = savedBodyOverflow || '';
+      document.documentElement.style.overflow = savedHtmlOverflow || '';
+
+      // 상태 초기화
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      isDragging = false;
+      if (lightboxContentWrap) {
+        lightboxContentWrap.classList.remove('grabbing', 'zoomed');
+      }
+      updateTransform(false);
+    }
+
+    // 1. 닫기(X) 버튼 클릭 이벤트
+    if (lightboxCloseBtn) {
+      lightboxCloseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeLightbox();
+      });
+    }
+
+    // 2. 배경(바탕화면) 탭 닫기 유지 (이미지/툴바 이외의 오버레이 클릭 시 닫기)
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target === lightboxContentWrap) {
+        if (!hasMoved) {
+          closeLightbox();
+        }
+      }
     });
+
+    // 3. 툴바 이벤트 및 추가 확대/축소 버튼
+    if (lightboxToolbar) {
+      lightboxToolbar.addEventListener('click', (e) => e.stopPropagation());
+    }
+    if (lightboxZoomIn) {
+      lightboxZoomIn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setZoom(zoomScale + ZOOM_STEP);
+      });
+    }
+    if (lightboxZoomOut) {
+      lightboxZoomOut.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setZoom(zoomScale - ZOOM_STEP);
+      });
+    }
+    if (lightboxZoomReset) {
+      lightboxZoomReset.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setZoom(1);
+      });
+    }
+
+    // 4. 이미지 더블 클릭 / 더블 탭 확대 토글 (100% ↔ 200%)
+    lightboxImg.addEventListener('dblclick', (e) => {
+      e.stopPropagation();
+      if (zoomScale > 1) {
+        setZoom(1);
+      } else {
+        setZoom(2);
+      }
+    });
+
+    // 5. 마우스 휠 줌 (크롬북 터치패드 제스처 및 마우스 휠)
+    if (lightboxContentWrap) {
+      lightboxContentWrap.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP;
+        setZoom(zoomScale + delta);
+      }, { passive: false });
+
+      // 6. 마우스 드래그 패닝 (확대 상태에서 자유로운 화면 이동)
+      lightboxContentWrap.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        if (zoomScale > 1) {
+          isDragging = true;
+          hasMoved = false;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          initialPanX = panX;
+          initialPanY = panY;
+          lightboxContentWrap.classList.add('grabbing');
+        }
+      });
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        hasMoved = true;
+      }
+      panX = initialPanX + dx;
+      panY = initialPanY + dy;
+      clampPan();
+      updateTransform(false);
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (isDragging) {
+        isDragging = false;
+        if (lightboxContentWrap) lightboxContentWrap.classList.remove('grabbing');
+        updateTransform(true);
+      }
+    });
+
+    // 7. 모바일/크롬북 터치 이벤트 (핀치 줌, 1핑거 패닝, 더블탭)
+    if (lightboxContentWrap) {
+      lightboxContentWrap.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          hasMoved = false;
+          dragStartX = e.touches[0].clientX;
+          dragStartY = e.touches[0].clientY;
+          initialPanX = panX;
+          initialPanY = panY;
+
+          // 더블탭 감지 (320ms 이내 재탭)
+          const now = Date.now();
+          if (now - lastTapTime < 320) {
+            if (zoomScale > 1) {
+              setZoom(1);
+            } else {
+              setZoom(2);
+            }
+            lastTapTime = 0;
+          } else {
+            lastTapTime = now;
+          }
+        } else if (e.touches.length === 2) {
+          isDragging = false;
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          initialPinchDistance = Math.hypot(dx, dy);
+          initialPinchScale = zoomScale;
+        }
+      }, { passive: true });
+
+      lightboxContentWrap.addEventListener('touchmove', (e) => {
+        // 모달 내 스크롤 이벤트가 뒷배경으로 전달되지 않도록 제어
+        if (e.cancelable) e.preventDefault();
+
+        if (e.touches.length === 1 && isDragging && zoomScale > 1) {
+          const dx = e.touches[0].clientX - dragStartX;
+          const dy = e.touches[0].clientY - dragStartY;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+            hasMoved = true;
+          }
+          panX = initialPanX + dx;
+          panY = initialPanY + dy;
+          clampPan();
+          updateTransform(false);
+        } else if (e.touches.length === 2 && initialPinchDistance) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          const ratio = dist / initialPinchDistance;
+          setZoom(initialPinchScale * ratio, false);
+        }
+      }, { passive: false });
+
+      lightboxContentWrap.addEventListener('touchend', (e) => {
+        if (e.touches.length === 0) {
+          isDragging = false;
+          initialPinchDistance = null;
+          updateTransform(true);
+        } else if (e.touches.length === 1) {
+          dragStartX = e.touches[0].clientX;
+          dragStartY = e.touches[0].clientY;
+          initialPanX = panX;
+          initialPanY = panY;
+        }
+      }, { passive: true });
+    }
 
     document.getElementById('step-image-body').addEventListener('click', () => {
       openLightbox(stepImg.src);
@@ -2084,16 +2525,28 @@
     // Keyboard Shortcuts (Chromebook & Desktop)
     window.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+      if (lightbox && lightbox.classList.contains('active')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeLightbox();
+        } else if (e.key === '+' || e.key === '=') {
+          e.preventDefault();
+          setZoom(zoomScale + ZOOM_STEP);
+        } else if (e.key === '-' || e.key === '_') {
+          e.preventDefault();
+          setZoom(zoomScale - ZOOM_STEP);
+        } else if (e.key === '0') {
+          e.preventDefault();
+          setZoom(1);
+        }
+        return;
+      }
       if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
         e.preventDefault();
         btnPrev.click();
       } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
         e.preventDefault();
         btnNext.click();
-      } else if (e.key === 'Escape') {
-        if (lightbox.classList.contains('active')) {
-          lightbox.classList.remove('active');
-        }
       }
     });
 
